@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="ConectaMente: plataforma educativa de actividades interactivas para niños con síndrome de Down, familias y docentes.">
+
+    <title>ConectaMente | Aprendemos juntos</title>
+
+    <!-- Tipografía Lexend -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilos -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="#inicio" class="logo">
+                <img src="../assets/icons/logo.svg" alt="" class="logo-icono">
+                <span>ConectaMente</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <a href="#inicio-sesion" class="btn btn-secundario">
+                    Iniciar sesión
+                </a>
+
+                <a href="#registro" class="btn btn-primario">
+                    Comenzar ahora
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- PANTALLA DE BIENVENIDA -->
+        <section id="inicio" class="bienvenida">
+
+            <div class="contenedor bienvenida-contenido">
+
+                <div class="bienvenida-texto">
+
+                    <div class="titulo-contenedor">
+                        <span class="decoracion-titulo" aria-hidden="true"></span>
+
+                        <h1>
+                            Aprendemos juntos,<br>
+                            avanzamos a
+                            <span class="titulo-destacado">nuestro ritmo</span>
+                        </h1>
+                    </div>
+
+
+                    <p>
+                        Una plataforma educativa con actividades
+                        interactivas y herramientas de acompañamiento
+                        para niños con síndrome de Down, familias
+                        y docentes.
+                    </p>
+
+                    <div class="bienvenida-botones">
+
+                        <a href="#registro" class="btn btn-primario">
+                            Comenzar ahora
+                        </a>
+
+                        <a href="#caracteristicas" class="btn btn-secundario">
+                            Conocer más
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="bienvenida-imagen">
+                    <img src="../assets/images/bienvenida.png"
+                        alt="Niño aprendiendo con el acompañamiento de familiares y una docente">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CARACTERÍSTICAS PRINCIPALES -->
+        <section id="caracteristicas" class="caracteristicas">
+
+            <div class="contenedor">
+
+                <h2>¿Qué ofrece ConectaMente?</h2>
+
+                <div class="caracteristicas-contenido">
+
+                    <article class="tarjeta">
+                        <img src="../assets/icons/actividades.svg" alt="" class="tarjeta-icono">
+
+                        <div class="tarjeta-texto">
+                            <h3>Actividades</h3>
+                            <p>
+                                Juegos y ejercicios interactivos
+                                que desarrollan habilidades cognitivas,
+                                comunicativas y de la vida diaria.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta">
+                        <img src="../assets/icons/progreso.svg" alt="" class="tarjeta-icono">
+
+                        <div class="tarjeta-texto">
+                            <h3>Progreso</h3>
+                            <p>
+                                Seguimiento sencillo y visual para
+                                reconocer avances y celebrar cada logro.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta">
+                        <img src="../assets/icons/acompanamiento.svg" alt="" class="tarjeta-icono">
+
+                        <div class="tarjeta-texto">
+                            <h3>Acompañamiento</h3>
+                            <p>
+                                Recursos y orientaciones prácticas
+                                para familias y docentes que fortalecen
+                                el aprendizaje en casa y en el aula.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- HU-01: REGISTRO DE CUENTA -->
+
+        <section id="registro" class="acceso registro-pantalla" hidden>
+
+            <div class="contenedor registro-contenedor">
+
+                <div class="registro-tarjeta">
+
+                    <h2>Crear cuenta</h2>
+
+                    <p class="registro-descripcion">
+                        Selecciona tu tipo de usuario
+                    </p>
+
+                    <!-- SELECCIÓN DE ROL -->
+                    <div class="registro-roles" role="group" aria-label="Tipo de usuario">
+
+                        <button type="button" class="rol-boton activo" id="rol-familiar" aria-pressed="true">
+                            Familiar
+                        </button>
+
+                        <button type="button" class="rol-boton" id="rol-docente" aria-pressed="false">
+                            Docente
+                        </button>
+
+                    </div>
+
+                    <!-- FORMULARIO -->
+                    <form id="form-registro">
+
+                        <div class="campo-formulario">
+                            <label for="registro-nombre">
+                                Nombre
+                            </label>
+
+                            <input type="text" id="registro-nombre" name="nombre" placeholder="Ingresa tu nombre"
+                                autocomplete="name" maxlength="100" required>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="registro-correo">
+                                Correo electrónico
+                            </label>
+
+                            <input type="email" id="registro-correo" name="correo" placeholder="ejemplo@correo.com"
+                                autocomplete="email" required>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="registro-contrasena">
+                                Contraseña
+                            </label>
+
+                            <input type="password" id="registro-contrasena" name="contrasena"
+                                placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8" required>
+                        </div>
+
+                        <!-- CAMPO EXCLUSIVO DEL DOCENTE -->
+                        <div class="campo-formulario" id="campo-institucion" hidden>
+
+                            <label for="registro-institucion">
+                                Institución educativa
+                            </label>
+
+                            <input type="text" id="registro-institucion" name="institucion"
+                                placeholder="Nombre de tu institución" maxlength="120">
+                        </div>
+
+                        <p class="registro-mensaje" id="mensaje-registro" role="status" aria-live="polite"></p>
+
+                        <button type="submit" class="btn btn-primario registro-enviar">
+                            Crear cuenta
+                        </button>
+
+                    </form>
+
+                    <p class="registro-pie">
+                        ¿Ya tienes cuenta?
+                        <a href="#inicio-sesion">
+                            Iniciar sesión
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HU-02: INICIO DE SESIÓN -->
+
+        <section id="inicio-sesion" class="acceso login-pantalla" hidden>
+
+            <div class="contenedor login-contenedor">
+
+                <div class="login-tarjeta">
+
+                    <h2>Iniciar sesión</h2>
+
+                    <p class="login-descripcion">
+                        Accede a tu cuenta para continuar aprendiendo.
+                    </p>
+
+                    <!-- Formulario de inicio de sesión -->
+                    <form id="form-login">
+
+                        <div class="campo-formulario">
+
+                            <label for="login-correo">
+                                Correo electrónico
+                            </label>
+
+                            <input type="email" id="login-correo" name="correo" placeholder="ejemplo@correo.com"
+                                autocomplete="email" required>
+
+                        </div>
+
+                        <div class="campo-formulario">
+
+                            <label for="login-contrasena">
+                                Contraseña
+                            </label>
+
+                            <input type="password" id="login-contrasena" name="contrasena"
+                                placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+
+                        </div>
+
+                        <!-- Mensaje de retroalimentación -->
+                        <p id="mensaje-login" class="login-mensaje" role="status" aria-live="polite" hidden></p>
+
+                        <!-- Botón de acceso -->
+                        <button type="submit" class="btn btn-primario login-enviar">
+
+                            Iniciar sesión
+
+                        </button>
+
+                    </form>
+
+                    <!-- Enlace al registro -->
+                    <p class="login-pie">
+                        ¿No tienes cuenta?
+                        <a href="#registro">Crear cuenta</a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- HU-04: CREACIÓN DEL PERFIL DEL NIÑO -->
+
+        <section id="perfiles" class="perfiles-pantalla" hidden>
+
+            <div class="perfiles-distribucion">
+
+                <!-- MENÚ DE NAVEGACIÓN FAMILIAR -->
+                <!-- HU-04: MENÚ DE NAVEGACIÓN -->
+
+                <aside class="perfiles-menu">
+
+                    <!-- HU-04: LOGOTIPO DEL MENÚ -->
+
+                    <div class="perfiles-logo">
+                        <img src="../assets/icons/logo.svg" alt="" class="perfiles-logo-icono">
+
+                        <span>ConectaMente</span>
+                    </div>
+
+                    <h2>ConectaMente</h2>
+
+                    <nav aria-label="Navegación familiar">
+
+                        <!-- Inicio -->
+                        <a href="#inicio" class="menu-inicio">
+
+                            <img src="../assets/icons/nav-inicio.svg" alt="" class="menu-icono">
+
+                            <span>Inicio</span>
+
+                        </a>
+
+                        <!-- Perfil del niño -->
+                        <a href="#perfiles" class="menu-perfil menu-activo" aria-current="page">
+
+                            <img src="../assets/icons/nav-perfil.svg" alt="" class="menu-icono">
+
+                            <span class="etiqueta-desktop">
+                                Perfil del niño
+                            </span>
+
+                            <span class="etiqueta-mobile">
+                                Perfil
+                            </span>
+
+                        </a>
+
+                        <!-- Actividades -->
+                        <a href="#actividades" class="menu-actividades">
+
+                            <img src="../assets/icons/nav-actividades.svg" alt="" class="menu-icono">
+
+                            <span>Actividades</span>
+
+                        </a>
+
+                        <!-- Progreso -->
+                        <span class="menu-progreso">
+
+                            <img src="../assets/icons/nav-progreso.svg" alt="" class="menu-icono">
+
+                            <span>Progreso</span>
+
+                        </span>
+
+                        <!-- Acompañamiento / Más -->
+                        <span class="menu-mas">
+
+                            <img src="../assets/icons/nav-mas.svg" alt="" class="menu-icono">
+
+                            <span class="etiqueta-desktop">
+                                Acompañamiento familiar
+                            </span>
+
+                            <span class="etiqueta-mobile">
+                                Más
+                            </span>
+
+                        </span>
+
+                    </nav>
+
+                </aside>
+
+                <!-- CONTENIDO PRINCIPAL -->
+                <div class="perfiles-contenido">
+
+                    <h2>Perfil del niño</h2>
+
+                    <p>
+                        Selecciona un perfil o crea uno nuevo
+                        para personalizar su experiencia.
+                    </p>
+
+                    <!-- ESTADO INICIAL -->
+                    <div class="perfiles-vacio">
+
+                        <h3>Aún no tienes perfiles creados</h3>
+
+                        <p>
+                            Crea un perfil para comenzar
+                            a personalizar las actividades.
+                        </p>
+
+                    </div>
+                    <!-- HU-04: BOTÓN CREAR PERFIL -->
+                    <a href="#crear-perfil" class="btn btn-primario btn-crear-perfil">
+
+                        <img src="../assets/icons/crear-perfil.svg" alt="" class="icono-crear-perfil">
+
+                        <span>Crear perfil</span>
+
+                    </a>
+                </div>
+
+                <!-- HU-07 Y HU-09: ACTIVIDADES ADECUADAS -->
+                <section id="actividades" class="perfiles-contenido actividades-contenido" hidden
+                    aria-labelledby="actividades-titulo">
+
+                    <header class="actividades-encabezado">
+                        <h2 id="actividades-titulo">Actividades</h2>
+                        <p>¡Aprendamos jugando! Elige una actividad para comenzar.</p>
+                    </header>
+
+                    <div id="actividades-resumen" class="actividades-resumen"></div>
+
+                    <div id="actividades-catalogo" hidden>
+                        <p id="actividades-contador" class="actividades-contador" aria-live="polite"></p>
+                        <div id="actividades-lista" class="actividades-lista"></div>
+                    </div>
+
+                    <!-- Sin coincidencias o configuración pendiente -->
+                    <div id="actividades-vacio" class="actividades-aviso" role="status" hidden>
+                        <h3 id="actividades-vacio-titulo">No hay actividades disponibles</h3>
+                        <p id="actividades-vacio-texto"></p>
+                        <a id="actividades-configurar" href="#configuracion-inicial" class="btn btn-primario" hidden>Ir
+                            a configuración inicial</a>
+                    </div>
+
+                    <!-- Error de carga -->
+                    <div id="actividades-error" class="actividades-aviso" role="alert" hidden>
+                        <h3>No pudimos cargar las actividades</h3>
+                        <p>Ocurrió un problema al mostrar el catálogo de actividades.</p>
+                        <button type="button" id="actividades-reintentar" class="btn btn-primario">
+                            Reintentar
+                        </button>
+                    </div>
+
+                    <!-- Detalle preparatorio para HU-11 a HU-13 -->
+                    <section id="actividad-informacion" class="actividad-informacion"
+                        aria-labelledby="actividad-detalle-titulo" hidden>
+                        <h3 id="actividad-detalle-titulo" tabindex="-1">Información de la actividad</h3>
+                        <div id="actividad-detalle-contenido"></div>
+                        <button type="button" id="actividad-volver" class="btn btn-secundario">
+                            Volver a actividades
+                        </button>
+                    </section>
+                </section>
+
+
+            </div>
+
+        </section>
+
+        <section id="crear-perfil" class="acceso perfil-pantalla" hidden>
+
+            <div class="contenedor perfil-contenedor">
+
+                <div class="perfil-tarjeta">
+
+                    <h2>Crear perfil del niño</h2>
+
+                    <p class="perfil-descripcion">
+                        ¡Cada pequeño paso cuenta!
+                        Completa los datos para comenzar su
+                        aventura de aprendizaje.
+                    </p>
+
+                    <form id="form-perfil">
+
+                        <div class="campo-formulario">
+                            <label for="perfil-nombre">
+                                Nombre del niño
+                            </label>
+
+                            <input type="text" id="perfil-nombre" name="nombre" placeholder="Ingresa su nombre"
+                                maxlength="100" required>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="perfil-edad">
+                                Edad
+                            </label>
+
+                            <input type="number" id="perfil-edad" name="edad" placeholder="Ingresa su edad" min="1"
+                                step="1" required>
+                        </div>
+
+                        <!-- HU-04: GRADO OPCIONAL -->
+                        <div class="campo-formulario">
+
+                            <label for="perfil-grado">
+                                Grado (opcional)
+                            </label>
+
+                            <input type="text" id="perfil-grado" name="grado" placeholder="Ej. 2.º de primaria"
+                                maxlength="50">
+
+                        </div>
+
+
+                        <p id="mensaje-perfil" class="perfil-mensaje" role="status" aria-live="polite" hidden></p>
+
+                        <div class="perfil-botones">
+
+                            <button type="button" id="cancelar-perfil" class="btn btn-secundario">
+                                Cancelar
+                            </button>
+
+                            <button type="submit" class="btn btn-primario">
+                                Guardar perfil
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HU-06: CONFIGURACIÓN INICIAL -->
+        <section id="configuracion-inicial" class="configuracion-pantalla" hidden>
+
+            <div class="configuracion-contenedor">
+
+                <a href="#perfiles" class="configuracion-volver">
+                    ← Volver a perfiles
+                </a>
+
+                <div class="configuracion-encabezado">
+                    <div>
+                        <h2>Configuración inicial</h2>
+                        <p id="configuracion-descripcion">
+                            Personaliza la experiencia de aprendizaje.
+                        </p>
+                    </div>
+
+                    <span id="configuracion-perfil" class="configuracion-perfil">
+                        Perfil seleccionado
+                    </span>
+                </div>
+
+                <form id="form-configuracion">
+
+                    <div class="configuracion-opciones">
+
+                        <!-- NIVEL DE DIFICULTAD -->
+                        <fieldset class="configuracion-grupo">
+
+                            <legend>Nivel de dificultad</legend>
+
+                            <p>Selecciona un nivel. Esta elección es obligatoria.</p>
+
+                            <label class="configuracion-opcion">
+                                <input type="radio" name="nivel" value="1" required>
+                                <span>
+                                    <strong>Nivel 1</strong>
+                                    <small>Dificultad de nivel 1</small>
+                                </span>
+                            </label>
+
+                            <label class="configuracion-opcion">
+                                <input type="radio" name="nivel" value="2">
+                                <span>
+                                    <strong>Nivel 2</strong>
+                                    <small>Dificultad de nivel 2</small>
+                                </span>
+                            </label>
+
+                            <label class="configuracion-opcion">
+                                <input type="radio" name="nivel" value="3">
+                                <span>
+                                    <strong>Nivel 3</strong>
+                                    <small>Dificultad de nivel 3</small>
+                                </span>
+                            </label>
+
+                        </fieldset>
+
+                        <!-- PREFERENCIAS DE APRENDIZAJE -->
+                        <fieldset class="configuracion-grupo">
+
+                            <legend>Preferencias de aprendizaje</legend>
+
+                            <p>Elige al menos una. Puedes seleccionar varias.</p>
+
+                            <div class="configuracion-preferencias">
+
+                                <label class="configuracion-opcion">
+                                    <input type="checkbox" name="preferencias" value="imagenes">
+                                    <span>Imágenes</span>
+                                </label>
+
+                                <label class="configuracion-opcion">
+                                    <input type="checkbox" name="preferencias" value="sonidos">
+                                    <span>Sonidos</span>
+                                </label>
+
+                                <label class="configuracion-opcion">
+                                    <input type="checkbox" name="preferencias" value="musica">
+                                    <span>Música</span>
+                                </label>
+
+                                <label class="configuracion-opcion">
+                                    <input type="checkbox" name="preferencias" value="juegos">
+                                    <span>Juegos</span>
+                                </label>
+
+                            </div>
+
+                        </fieldset>
+
+                    </div>
+
+                    <p id="mensaje-configuracion" class="configuracion-mensaje" role="status" aria-live="polite" hidden>
+                    </p>
+
+                    <p class="configuracion-nota">
+                        Puedes cambiar tus selecciones antes de guardar.
+                        Al cancelar, se descartan los cambios.
+                    </p>
+
+                    <div class="configuracion-acciones">
+
+                        <a href="#perfiles" class="btn btn-secundario">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="btn btn-primario">
+                            Guardar configuración
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>ConectaMente - Plataforma educativa</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/demo-storage.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/perfil.js" defer></script>
+    <script src="../js/configuracion.js" defer></script>
+    <script src="../js/actividades.js" defer></script>
+</body>
+
+</html>

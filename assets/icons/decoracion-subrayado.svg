@@ -1,0 +1,13 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="260"
+     height="20"
+     viewBox="0 0 260 20"
+     fill="none">
+
+    <path d="M5 14 Q130 1 255 12"
+          stroke="#FFC933"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+</svg>

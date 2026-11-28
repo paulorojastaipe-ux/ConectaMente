@@ -1,0 +1,1300 @@
+/* ===================================
+   CONECTAMENTE - ESTILOS GENERALES
+   =================================== */
+
+/* Paleta de colores */
+:root {
+    --azul: #2457C6;
+    --amarillo: #FFC933;
+    --fondo: #F6F9FF;
+    --blanco: #FFFFFF;
+    --texto: #1F2A44;
+    --texto-secundario: #4A5568;
+    --azul-suave: #EAF0FD;
+    --borde: #DCE5F3;
+}
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Lexend', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===================================
+   ENCABEZADO
+   =================================== */
+.encabezado {
+    background-color: var(--blanco);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--texto);
+    font-size: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo-icono {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.encabezado nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ===================================
+   BOTONES
+   =================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 52px;
+    padding: 12px 25px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 12px;
+    border: 2px solid transparent;
+
+    text-align: center;
+    cursor: pointer;
+
+    transition: background-color 0.2s,
+        transform 0.2s;
+}
+
+.btn-primario {
+    background-color: var(--amarillo);
+    color: var(--texto);
+    border-color: var(--amarillo);
+}
+
+.btn-primario:hover {
+    background-color: #F6CD4F;
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background-color: var(--blanco);
+    color: var(--azul);
+    border-color: var(--azul);
+}
+
+.btn-secundario:hover {
+    background-color: var(--azul-suave);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 4px;
+}
+
+/* ===================================
+   PANTALLA DE BIENVENIDA
+   =================================== */
+.bienvenida {
+    position: relative;
+
+    min-height: calc(100vh - 82px);
+
+    display: flex;
+    align-items: center;
+
+    background: linear-gradient(135deg,
+            #F6F9FF,
+            #EAF0FD);
+
+    padding: 65px 0 110px;
+}
+
+.bienvenida::after {
+    content: "";
+    position: absolute;
+
+    bottom: -1px;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+
+    background-image: url("../assets/images/onda.svg");
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: 100% 100%;
+
+    pointer-events: none;
+}
+
+.bienvenida-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.bienvenida-texto {
+    flex: 1.4;
+    min-width: 0;
+}
+
+.bienvenida-imagen {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bienvenida-texto h1 {
+    font-size: clamp(32px, 3vw, 42px);
+    line-height: 1.25;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.bienvenida-texto p {
+    font-size: 18px;
+    color: var(--texto-secundario);
+    margin-bottom: 35px;
+    max-width: 600px;
+}
+
+.bienvenida-botones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.bienvenida-imagen {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bienvenida-imagen img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+}
+
+/* ===================================
+   CARACTERÍSTICAS
+   =================================== */
+.caracteristicas {
+    padding: 75px 0;
+    background-color: #DCEFFF;
+}
+
+.caracteristicas h2 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.caracteristicas-contenido {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.tarjeta {
+    flex: 1;
+
+    background-color: var(--blanco);
+    padding: 30px;
+
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+
+    box-shadow: 0 4px 12px rgba(31, 42, 68, 0.05);
+}
+
+.tarjeta h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    font-size: 16px;
+    color: var(--texto-secundario);
+}
+
+/* ===================================
+   REGISTRO E INICIO DE SESIÓN
+   Se completarán en HU-01 y HU-02.
+   =================================== */
+
+.acceso {
+    padding: 70px 0;
+    background-color: var(--blanco);
+    border-top: 1px solid var(--borde);
+}
+
+.acceso h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.acceso p {
+    color: var(--texto-secundario);
+}
+
+/* ===================================
+   PIE DE PÁGINA
+   =================================== */
+
+.pie-pagina {
+    background-color: var(--texto);
+    color: var(--blanco);
+    text-align: center;
+    padding: 25px 0;
+}
+
+/* ÍCONOS DE LAS TARJETAS */
+
+.tarjeta {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.tarjeta-icono {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.tarjeta-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ===================================
+   DECORACIONES DEL TÍTULO
+   =================================== */
+
+.titulo-contenedor {
+    position: relative;
+}
+
+.decoracion-titulo {
+    position: absolute;
+    top: -35px;
+    left: -55px;
+
+    width: 60px;
+    height: 65px;
+
+    background-image: url("../assets/icons/decoracion-rayitas.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    pointer-events: none;
+}
+
+.titulo-destacado {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+
+.titulo-destacado::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -12px;
+
+    width: 100%;
+    height: 20px;
+
+    background-image: url("../assets/icons/decoracion-subrayado.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    pointer-events: none;
+}
+
+/* HU-01 - REGISTRO DE CUENTA*/
+
+.registro-pantalla {
+    min-height: calc(100vh - 85px);
+    background-color: var(--fondo);
+}
+
+.registro-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.registro-tarjeta {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+
+    box-shadow: 0 6px 20px rgba(31, 42, 68, 0.06);
+}
+
+.registro-tarjeta h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.registro-descripcion {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* SELECCIÓN FAMILIAR / DOCENTE */
+
+.registro-roles {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.rol-boton {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px;
+
+    background-color: var(--blanco);
+    color: var(--azul);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    border: 1px solid var(--azul);
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.rol-boton.activo {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+/* CAMPOS DEL FORMULARIO */
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.campo-formulario label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.campo-formulario input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--texto);
+
+    background-color: var(--blanco);
+    border: 1px solid #C5CFDD;
+    border-radius: 10px;
+}
+
+.campo-formulario input:focus {
+    outline: 2px solid var(--azul);
+    outline-offset: 2px;
+}
+
+.campo-formulario input::placeholder {
+    color: var(--texto-secundario);
+}
+
+/* BOTÓN PRINCIPAL */
+
+.registro-enviar {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.registro-pie {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.registro-pie a {
+    color: var(--azul);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* MENSAJES */
+
+.registro-mensaje {
+    font-size: 13px;
+    text-align: center;
+}
+
+.registro-mensaje:not(:empty) {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    background-color: #E5F4F3;
+    color: #1F2A44;
+}
+
+/* VISIBILIDAD DE LAS PANTALLAS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ===================================
+   HU-02 - INICIO DE SESIÓN
+   =================================== */
+
+/* Pantalla principal */
+
+.login-pantalla {
+    min-height: calc(100vh - 85px);
+    background-color: var(--fondo);
+}
+
+/* Contenedor del formulario */
+
+.login-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tarjeta de inicio de sesión */
+
+.login-tarjeta {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+
+    box-shadow: 0 6px 20px rgba(31, 42, 68, 0.06);
+}
+
+/* Título y descripción */
+
+.login-tarjeta h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-descripcion {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Botón principal */
+
+.login-enviar {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* Enlace al registro */
+
+.login-pie {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.login-pie a {
+    color: var(--azul);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Mensajes del formulario */
+
+
+/* Mensajes de validación HU-02 */
+
+.login-mensaje {
+    font-size: 13px;
+    text-align: center;
+}
+
+.login-mensaje:not([hidden]) {
+    padding: 12px;
+    margin: 12px 0;
+
+    background-color: var(--azul-suave);
+    color: var(--texto);
+
+    border-radius: 10px;
+}
+
+
+/* ===================================
+   HU-04 - PERFIL DEL NIÑO
+   =================================== */
+
+.perfil-pantalla {
+    min-height: calc(100vh - 85px);
+    background-color: var(--fondo);
+}
+
+.perfil-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.perfil-tarjeta {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+
+    box-shadow: 0 6px 20px rgba(31, 42, 68, 0.06);
+}
+
+.perfil-tarjeta h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.perfil-descripcion {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.perfil-botones {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.perfil-botones .btn {
+    flex: 1;
+}
+
+.perfil-mensaje {
+    padding: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--texto);
+    background-color: #E5F4F3;
+    border-radius: 10px;
+}
+
+/* ===================================
+   HU-04 - PANTALLA DE PERFILES
+   =================================== */
+
+.perfiles-pantalla {
+    min-height: calc(100vh - 85px);
+    background-color: var(--fondo);
+}
+
+.perfiles-distribucion {
+    display: flex;
+    min-height: calc(100vh - 85px);
+}
+
+
+/* ===================================
+   HU-04 - MENÚ DE PERFILES DESKTOP
+   =================================== */
+
+.perfiles-menu {
+    width: 230px;
+    flex-shrink: 0;
+    background-color: var(--blanco);
+    border-right: 1px solid var(--borde);
+    padding: 25px 15px;
+}
+
+.perfiles-menu h2 {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.perfiles-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Solamente los elementos principales */
+
+.perfiles-menu nav>a,
+.perfiles-menu nav>span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+    border-radius: 9px;
+
+    font-size: 14px;
+    color: var(--texto);
+}
+
+/* Íconos de navegación Desktop */
+
+.perfiles-menu .menu-icono {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* Etiquetas Desktop y Mobile */
+
+.perfiles-menu .etiqueta-desktop {
+    display: inline;
+}
+
+.perfiles-menu .etiqueta-mobile {
+    display: none;
+}
+
+/* Opción seleccionada */
+
+.perfiles-menu nav>.menu-activo {
+    background-color: var(--azul);
+    color: var(--blanco);
+    font-weight: 600;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.perfiles-contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 45px;
+}
+
+.perfiles-contenido h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.perfiles-contenido>p {
+    color: var(--texto-secundario);
+    margin-bottom: 25px;
+}
+
+/* ESTADO VACÍO */
+
+.perfiles-vacio {
+    max-width: 500px;
+    padding: 35px;
+    margin-bottom: 25px;
+
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+.perfiles-vacio h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.perfiles-vacio p {
+    font-size: 15px;
+    color: var(--texto-secundario);
+}
+
+/* Logotipo del menú lateral */
+.perfiles-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+
+    color: var(--texto);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.perfiles-logo-icono {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* HU-04: BOTÓN CREAR PERFIL */
+
+.btn-crear-perfil {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: var(--amarillo);
+    border: 1px solid #333333;
+    border-radius: 10px;
+}
+
+.icono-crear-perfil {
+    display: block;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* HU-04: TARJETAS DE PERFILES */
+
+.perfiles-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    max-width: 850px;
+    margin-bottom: 25px;
+}
+
+.perfil-item {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+
+    padding: 25px;
+    min-height: 190px;
+
+    box-shadow: 0 4px 12px rgba(31, 42, 68, 0.04);
+}
+
+.perfil-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+
+    background-color: var(--azul-suave);
+    color: var(--azul);
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.perfil-item h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.perfil-item p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    margin-bottom: 5px;
+}
+
+/* Campo opcional de grado */
+
+#perfil-grado {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    background-color: var(--blanco);
+    color: var(--texto);
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* HU-04: OCULTAR ELEMENTOS INACTIVOS */
+
+.perfiles-lista[hidden],
+.perfiles-vacio[hidden] {
+    display: none;
+}
+
+/* HU-05: SELECCIÓN DEL PERFIL DEL NIÑO */
+
+.perfil-seleccionado {
+    border: 2px solid var(--azul);
+    background-color: var(--blanco);
+}
+
+.btn-perfil-seleccionar {
+    width: auto;
+    min-height: 40px;
+    margin-top: 15px;
+    padding: 10px 16px;
+
+    background-color: var(--azul);
+    color: var(--blanco);
+
+    border: 1px solid var(--azul);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-perfil-seleccionar:hover:not(:disabled) {
+    background-color: #1D48A8;
+}
+
+.btn-perfil-seleccionar:disabled {
+    background-color: var(--azul-suave);
+    color: var(--azul);
+    border-color: var(--azul);
+    cursor: default;
+}
+
+/* HU-06: CONFIGURACIÓN INICIAL */
+
+.configuracion-pantalla {
+    background: var(--fondo);
+    min-height: 100vh;
+    padding: 35px 5%;
+}
+
+.configuracion-pantalla[hidden] {
+    display: none;
+}
+
+.configuracion-contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.configuracion-volver {
+    color: var(--azul);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.configuracion-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.configuracion-encabezado h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.configuracion-encabezado p,
+.configuracion-grupo>p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.configuracion-perfil {
+    padding: 10px 16px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.configuracion-opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.configuracion-grupo {
+    border: 0;
+    min-width: 0;
+}
+
+.configuracion-grupo legend {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.configuracion-grupo>p {
+    margin-bottom: 18px;
+}
+
+.configuracion-opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.configuracion-opcion:has(input:checked) {
+    background: var(--azul-suave);
+    border-color: var(--azul);
+}
+
+.configuracion-opcion input {
+    accent-color: var(--azul);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.configuracion-opcion span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.configuracion-opcion small {
+    color: var(--texto-secundario);
+}
+
+.configuracion-preferencias {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.configuracion-preferencias .configuracion-opcion {
+    margin: 0;
+    min-height: 95px;
+}
+
+.configuracion-mensaje {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #E5F4F3;
+}
+
+.configuracion-mensaje[hidden] {
+    display: none;
+}
+
+.configuracion-nota {
+    margin-top: 25px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--borde);
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.configuracion-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+/* HU-07: VISUALIZACIÓN DE ACTIVIDADES */
+
+/* Contenido junto al menú lateral */
+
+.actividades-contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 40px 45px;
+    background-color: var(--fondo);
+}
+
+/* Ocultar vistas inactivas */
+
+.perfiles-contenido[hidden],
+.actividades-contenido[hidden],
+#actividades-catalogo[hidden],
+#actividades-vacio[hidden],
+#actividades-error[hidden],
+#actividad-informacion[hidden] {
+    display: none;
+}
+
+/* Encabezado */
+
+.actividades-encabezado {
+    margin-bottom: 22px;
+}
+
+.actividades-encabezado h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.actividades-encabezado p {
+    font-size: 15px;
+    color: var(--texto-secundario);
+}
+
+/* Resumen del perfil */
+
+.actividades-resumen {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 16px 20px;
+    margin-bottom: 22px;
+
+    background-color: #E5F4F3;
+    border-radius: 12px;
+
+    color: var(--texto);
+}
+
+.actividades-resumen strong {
+    font-size: 14px;
+    color: #26314D;
+}
+
+.actividades-resumen p {
+    font-size: 13px;
+    margin-top: 5px;
+    color: var(--texto-secundario);
+}
+
+/* Contador */
+
+.actividades-contador {
+    margin-bottom: 15px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+/* Listado */
+
+.actividades-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Tarjetas */
+
+.actividad-tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 14px;
+
+    box-shadow: 0 4px 12px rgba(31, 42, 68, 0.05);
+}
+
+.actividad-ilustracion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 1.6;
+
+    border-radius: 12px;
+    font-size: 56px;
+
+    overflow: hidden;
+}
+
+.actividad-ilustracion img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fondo-igual {
+    background-color: #E5F4F3;
+}
+
+.fondo-colores {
+    background-color: #FFF4D7;
+}
+
+.fondo-serie {
+    background-color: #EAF0FD;
+}
+
+.actividad-tarjeta-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.actividad-tarjeta h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.actividad-tarjeta p {
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+/* Botón Ver */
+
+.actividad-ver {
+    min-height: 38px;
+    padding: 8px 14px;
+
+    border: 1px solid var(--azul);
+    border-radius: 9px;
+
+    background-color: var(--blanco);
+    color: var(--azul);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.actividad-ver:hover {
+    background-color: var(--azul-suave);
+}
+
+/* Estados vacío y error */
+
+.actividades-aviso {
+    padding: 28px;
+
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+}
+
+.actividades-aviso h3 {
+    margin-bottom: 12px;
+}
+
+.actividades-aviso p {
+    margin-bottom: 18px;
+    color: var(--texto-secundario);
+}
+
+/* Información detallada */
+
+.actividad-informacion {
+    max-width: 650px;
+    padding: 28px;
+
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+}
+
+.actividad-informacion h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#actividad-detalle-contenido {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#actividad-detalle-contenido h4 {
+    font-size: 21px;
+}
+
+#actividad-detalle-contenido p {
+    color: var(--texto-secundario);
+}
+
+/* HU-09: ESTADO SIN CONFIGURACIÓN O SIN COINCIDENCIAS */
+
+.actividades-aviso .btn {
+    margin-top: 5px;
+}
+
+.actividades-resumen[hidden] {
+    display: none !important;
+}
