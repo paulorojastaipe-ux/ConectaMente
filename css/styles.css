@@ -1298,3 +1298,368 @@ button:focus-visible {
 .actividades-resumen[hidden] {
     display: none !important;
 }
+
+/* HU-11: SELECCIÓN DE ACTIVIDAD */
+
+.actividad-perfil-seleccion {
+    margin-bottom: 14px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+#actividad-seleccion-estado {
+    margin-bottom: 22px;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+}
+
+.actividad-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.actividad-acciones .btn {
+    min-height: 48px;
+}
+
+/* HU-12: INICIO DE ACTIVIDAD */
+
+#actividad-ejecucion-perfil {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+#actividad-ejecucion-nivel {
+    margin-bottom: 22px;
+    color: var(--texto-secundario);
+}
+
+.actividad-instruccion {
+    padding: 24px;
+    margin-bottom: 22px;
+    background-color: var(--azul-suave);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+}
+
+.actividad-instruccion h4 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: var(--texto);
+}
+
+.actividad-instruccion p {
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+.actividad-nota {
+    margin-bottom: 22px;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+/* HU-11 Y HU-12: VISIBILIDAD */
+
+#actividad-ejecucion[hidden],
+#actividad-seleccionar[hidden],
+#actividad-iniciar[hidden] {
+    display: none !important;
+}
+
+/* HU-11 Y HU-12: RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+    .actividad-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actividad-acciones .btn {
+        width: 100%;
+    }
+
+    .actividad-instruccion {
+        padding: 18px;
+    }
+
+    .actividad-instruccion h4 {
+        font-size: 18px;
+    }
+
+    #actividad-salir {
+        width: 100%;
+    }
+}
+
+/* HU-11: PREVISUALIZACIÓN DE ACTIVIDAD */
+
+#actividad-detalle-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.actividad-detalle-vista-previa {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 50px 24px 24px;
+    background-color: #E5F5F3;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.actividad-detalle-vista-previa img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    max-height: 260px;
+    object-fit: contain;
+}
+
+.actividad-preview-nivel {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 8px 16px;
+    background-color: var(--blanco);
+    border-radius: 10px;
+    color: var(--azul);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.actividad-detalle-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.actividad-detalle-datos h4 {
+    font-size: 26px;
+    color: var(--texto);
+}
+
+.actividad-detalle-datos p {
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+/* HU-11: ADAPTACIÓN A MÓVIL */
+
+@media screen and (max-width: 768px) {
+    #actividad-detalle-contenido {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .actividad-detalle-vista-previa {
+        min-height: 220px;
+        padding: 50px 16px 20px;
+    }
+
+    .actividad-detalle-vista-previa img {
+        max-height: 220px;
+    }
+
+    .actividad-detalle-datos h4 {
+        font-size: 22px;
+    }
+}
+
+/* HU-13 Y HU-14: CONTENEDOR CENTRADO */
+.actividad-pasos {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+.actividad-pasos-encabezado {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--azul);
+    font-weight: 600;
+}
+
+.actividad-paso-indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.actividad-paso-punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--borde);
+}
+
+.actividad-paso-punto.activo {
+    background-color: var(--azul);
+}
+
+.actividad-paso-tarjeta {
+    padding: 24px;
+    margin-bottom: 20px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.actividad-paso-tarjeta img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    max-height: 280px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+}
+
+.actividad-paso-tarjeta h4 {
+    font-size: 20px;
+    color: var(--texto);
+}
+
+.actividad-paso-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.actividad-paso-acciones .btn {
+    flex: 1;
+    min-width: 160px;
+}
+
+/* HU-13: BOTÓN PARA ESCUCHAR INSTRUCCIONES */
+
+.actividad-boton-escuchar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.actividad-boton-escuchar img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* HU-13 Y HU-14: EJERCICIO INTERACTIVO ENCUENTRA EL IGUAL */
+.actividad-igual-ejercicio,
+.actividad-igual-resultado {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.actividad-igual-ejercicio h4,
+.actividad-igual-resultado h4 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.actividad-igual-modelo {
+    max-width: 220px;
+    margin: 0 auto 22px;
+    padding: 14px;
+    border: 2px solid var(--azul);
+    border-radius: 16px;
+    background-color: var(--azul-suave);
+}
+
+.actividad-igual-modelo img {
+    display: block;
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+}
+
+.actividad-igual-opciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.actividad-igual-opcion {
+    min-height: 160px;
+    padding: 14px;
+    background: var(--blanco);
+    border: 3px solid var(--borde);
+    border-radius: 16px;
+    cursor: pointer;
+    font: inherit;
+    color: var(--texto);
+}
+
+.actividad-igual-opcion img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+
+.actividad-igual-opcion:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+.actividad-igual-opcion.correcta {
+    border-color: #238354;
+    background: #E5F4E9;
+}
+
+.actividad-igual-opcion.incorrecta {
+    border-color: #B86B26;
+    background: #FFF2E4;
+}
+
+#actividad-igual-mensaje,
+#actividad-igual-resultado-texto {
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+.actividad-igual-resultado .btn {
+    margin-top: 12px;
+}
+
+/* HU-15 A HU-18: EJERCICIOS, AYUDA Y FELICITACIONES */
+.actividad-igual-herramientas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.actividad-igual-herramientas .btn {
+    min-width: 0;
+    font-size: 14px;
+}
+
+#actividad-igual-resultado-imagen {
+    display: block;
+    width: min(100%, 340px);
+    max-height: 260px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+}
+
+#actividad-igual-volver,
+#actividad-igual-repetir {
+    width: min(100%, 360px);
+}

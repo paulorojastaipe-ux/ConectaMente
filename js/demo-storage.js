@@ -400,3 +400,82 @@ ConectaDemo.guardarConfiguracion = function (nivel, preferencias) {
         JSON.stringify(configuraciones)
     );
 };
+/* HU-11 Y HU-12: SELECCIÓN E INICIO DE ACTIVIDAD */
+ConectaDemo.claveActividadSeleccionada =
+    "conectamente_actividad_seleccionada_demo_v1";
+
+ConectaDemo.seleccionarActividad = function (actividadId) {
+    const cuenta = this.cuentaActual();
+    const perfil = this.perfilActivo();
+
+    if (!cuenta || !perfil) {
+        throw new Error("Selecciona un perfil infantil.");
+    }
+
+    const seleccion = {
+        cuentaId: cuenta.id,
+        perfilId: perfil.id,
+        actividadId: actividadId,
+        iniciada: false
+    };
+
+    sessionStorage.setItem(
+        this.claveActividadSeleccionada,
+        JSON.stringify(seleccion)
+    );
+
+    return seleccion;
+};
+
+ConectaDemo.actividadSeleccionada = function () {
+    const cuenta = this.cuentaActual();
+    const perfil = this.perfilActivo();
+
+    if (!cuenta || !perfil) {
+        return null;
+    }
+
+    const datos = sessionStorage.getItem(
+        this.claveActividadSeleccionada
+    );
+
+    if (!datos) {
+        return null;
+    }
+
+    try {
+        const seleccion = JSON.parse(datos);
+
+        if (seleccion.cuentaId !== cuenta.id ||
+            seleccion.perfilId !== perfil.id) {
+            return null;
+        }
+
+        return seleccion;
+    } catch (error) {
+        return null;
+    }
+};
+
+ConectaDemo.iniciarActividad = function (actividadId) {
+    const seleccion = this.actividadSeleccionada();
+
+    if (!seleccion || seleccion.actividadId !== actividadId) {
+        throw new Error("Primero debes seleccionar la actividad.");
+    }
+
+    seleccion.iniciada = true;
+
+    sessionStorage.setItem(
+        this.claveActividadSeleccionada,
+        JSON.stringify(seleccion)
+    );
+
+    return seleccion;
+};
+
+ConectaDemo.limpiarActividadSeleccionada = function () {
+    sessionStorage.removeItem(
+        this.claveActividadSeleccionada
+    );
+};

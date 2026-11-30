@@ -636,7 +636,44 @@
         overflow-wrap: anywhere;
     }
 
-    .actividades-resumen {
-        margin-bottom: 18px;
+    .actividad-paso-tarjeta {
+        padding: 16px;
     }
+
+    .actividad-paso-acciones {
+        flex-direction: column;
+    }
+
+    .actividad-paso-acciones .btn {
+        width: 100%;
+    }
+
+    /* HU-13 Y HU-14: EJERCICIO INTERACTIVO MOBILE */
+    .actividad-igual-opciones {
+        gap: 8px;
+    }
+
+    .actividad-igual-opcion {
+        min-height: 115px;
+        padding: 6px;
+    }
+
+    .actividad-igual-opcion img {
+        height: 95px;
+    }
+
+    .actividad-igual-ejercicio h4,
+    .actividad-igual-resultado h4 {
+        font-size: 20px;
+    }
+
+    /* HU-15 A HU-18: CONTROLES DE EJERCICIO EN MÓVIL */
+    .actividad-igual-herramientas {
+        grid-template-columns: 1fr;
+    }
+
+    .actividad-igual-herramientas .btn {
+        width: 100%;
+    }
+
 }

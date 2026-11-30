@@ -309,14 +309,11 @@
                 <aside class="perfiles-menu">
 
                     <!-- HU-04: LOGOTIPO DEL MENÚ -->
-
                     <div class="perfiles-logo">
                         <img src="../assets/icons/logo.svg" alt="" class="perfiles-logo-icono">
 
                         <span>ConectaMente</span>
                     </div>
-
-                    <h2>ConectaMente</h2>
 
                     <nav aria-label="Navegación familiar">
 
@@ -417,7 +414,7 @@
                     aria-labelledby="actividades-titulo">
 
                     <header class="actividades-encabezado">
-                        <h2 id="actividades-titulo">Actividades</h2>
+                        <h2 id="actividades-titulo" tabindex="-1">Actividades</h2>
                         <p>¡Aprendamos jugando! Elige una actividad para comenzar.</p>
                     </header>
 
@@ -446,14 +443,126 @@
                     </div>
 
                     <!-- Detalle preparatorio para HU-11 a HU-13 -->
+                    <!-- HU-11: SELECCIÓN DE ACTIVIDAD -->
                     <section id="actividad-informacion" class="actividad-informacion"
                         aria-labelledby="actividad-detalle-titulo" hidden>
-                        <h3 id="actividad-detalle-titulo" tabindex="-1">Información de la actividad</h3>
+                        <h3 id="actividad-detalle-titulo" tabindex="-1">
+                            Información de la actividad
+                        </h3>
+
                         <div id="actividad-detalle-contenido"></div>
-                        <button type="button" id="actividad-volver" class="btn btn-secundario">
-                            Volver a actividades
+
+                        <p id="actividad-perfil-seleccion" class="actividad-perfil-seleccion"></p>
+
+                        <p id="actividad-seleccion-estado" role="status" aria-live="polite"></p>
+
+                        <div class="actividad-acciones">
+                            <button type="button" id="actividad-seleccionar" class="btn btn-primario">
+                                Seleccionar actividad
+                            </button>
+
+                            <button type="button" id="actividad-iniciar" class="btn btn-primario" hidden>
+                                Iniciar actividad
+                            </button>
+
+                            <button type="button" id="actividad-volver" class="btn btn-secundario">
+                                Volver a actividades
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- HU-12: INICIO DE ACTIVIDAD -->
+                    <!-- HU-12, HU-13 Y HU-14: INSTRUCCIONES DE ACTIVIDAD -->
+                    <section id="actividad-ejecucion" class="actividad-informacion actividad-pasos"
+                        aria-labelledby="actividad-ejecucion-titulo" hidden>
+
+                        <h3 id="actividad-ejecucion-titulo" tabindex="-1">
+                            Actividad iniciada
+                        </h3>
+
+                        <p id="actividad-ejecucion-perfil"></p>
+                        <p id="actividad-ejecucion-nivel"></p>
+
+                        <div class="actividad-pasos-encabezado">
+                            <span id="actividad-paso-contador">Etapa 1 de 3</span>
+                            <div id="actividad-paso-indicadores" class="actividad-paso-indicadores" aria-hidden="true">
+                            </div>
+                        </div>
+
+                        <div class="actividad-paso-tarjeta">
+                            <img id="actividad-paso-imagen" src="../assets/images/instruccion-etapa-1.png"
+                                alt="Ilustración de apoyo para la instrucción">
+
+                            <h4 id="actividad-ejecucion-instruccion"></h4>
+                        </div>
+
+                        <p id="actividad-paso-error" class="actividad-nota" role="alert" hidden>
+                            No se pudo cargar la ilustración.
+                            Puedes leer la instrucción o reintentar.
+                        </p>
+
+                        <div class="actividad-paso-acciones">
+                            <button type="button" id="actividad-reintentar" class="btn btn-secundario" hidden>
+                                Reintentar imagen
+                            </button>
+
+                            <button type="button" id="actividad-escuchar"
+                                class="btn btn-secundario actividad-boton-escuchar">
+                                <img src="../assets/icons/escuchar-instruccion.svg" alt="" aria-hidden="true">
+                                <span>Escuchar instrucción</span>
+                            </button>
+
+                            <button type="button" id="actividad-paso-anterior" class="btn btn-secundario" hidden>
+                                Anterior
+                            </button>
+
+                            <button type="button" id="actividad-paso-siguiente" class="btn btn-primario">
+                                Siguiente
+                            </button>
+                        </div>
+
+                        <!-- EJERCICIO INTERACTIVO: ENCUENTRA EL IGUAL -->
+                        <div id="actividad-igual-ejercicio" class="actividad-igual-ejercicio" hidden>
+                            <h4 id="actividad-igual-pregunta"></h4>
+                            <div id="actividad-igual-modelo" class="actividad-igual-modelo"></div>
+                            <div id="actividad-igual-opciones" class="actividad-igual-opciones" role="group"
+                                aria-label="Opciones de respuesta"></div>
+                            <p id="actividad-igual-mensaje" role="status" aria-live="polite"></p>
+                            <div class="actividad-igual-herramientas">
+                                <button type="button" id="actividad-igual-ayuda"
+                                    class="btn btn-secundario">Ayuda</button>
+                                <button type="button" id="actividad-igual-escuchar"
+                                    class="btn btn-secundario actividad-boton-escuchar">
+                                    <img src="../assets/icons/escuchar-instruccion.svg" alt="" aria-hidden="true">
+                                    <span>Escuchar instrucción</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- FELICITACIÓN Y RESULTADO FINAL -->
+                        <div id="actividad-igual-resultado" class="actividad-igual-resultado" hidden>
+                            <h4 id="actividad-igual-resultado-titulo" tabindex="-1"></h4>
+                            <img id="actividad-igual-resultado-imagen" src="../assets/images/etapa-completada.png"
+                                alt="Ilustración de felicitación">
+                            <p id="actividad-igual-resultado-texto"></p>
+                            <button type="button" id="actividad-igual-continuar" class="btn btn-primario">
+                                Continuar
+                            </button>
+                            <button type="button" id="actividad-igual-repetir" class="btn btn-secundario" hidden>
+                                Repetir actividad
+                            </button>
+                            <button type="button" id="actividad-igual-volver" class="btn btn-primario" hidden>
+                                Volver a actividades
+                            </button>
+                        </div>
+
+                        <p id="actividad-paso-final" class="actividad-nota" role="status" hidden></p>
+
+                        <button type="button" id="actividad-salir" class="btn btn-secundario">
+                            Volver al catálogo
                         </button>
                     </section>
+
                 </section>
 
 
