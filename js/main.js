@@ -11,10 +11,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const registro = document.getElementById("registro");
     const inicioSesion = document.getElementById("inicio-sesion");
 
+    const progreso = document.getElementById("progreso");
+    const historial = document.getElementById("historial");
+    const aspectosLogros = document.getElementById("aspectos-logros");
+    const acompanamiento = document.getElementById("acompanamiento");
+    const vincularAula = document.getElementById("vincular-aula");
+    const fichaAcompanamiento = document.getElementById("acompanamiento-actividad");
+    const menuAcompanamiento = document.querySelector("#perfiles .menu-acompanamiento");
+    const menuProgreso = document.querySelector("#perfiles .menu-progreso");
     // HU-04 y HU-05
     const perfiles = document.getElementById("perfiles");
     const perfilesContenido = document.querySelector(
-        "#perfiles .perfiles-contenido:not(.actividades-contenido)"
+        "#perfiles .perfiles-distribucion > div.perfiles-contenido"
     );
     const crearPerfil = document.getElementById("crear-perfil");
 
@@ -35,33 +43,16 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     function actualizarMenu(destino) {
-        if (!menuPerfil || !menuActividades) {
-            return;
-        }
-
         const esActividades = destino === "#actividades";
-
-        menuPerfil.classList.toggle(
-            "menu-activo",
-            !esActividades
-        );
-
-        menuActividades.classList.toggle(
-            "menu-activo",
-            esActividades
-        );
-
-        if (esActividades) {
-            menuActividades.setAttribute(
-                "aria-current", "page"
-            );
-            menuPerfil.removeAttribute("aria-current");
-        } else {
-            menuPerfil.setAttribute(
-                "aria-current", "page"
-            );
-            menuActividades.removeAttribute("aria-current");
-        }
+        const esProgreso = ["#progreso", "#historial", "#aspectos-logros"].includes(destino);
+        const esAcompanamiento = ["#acompanamiento", "#vincular-aula", "#acompanamiento-actividad"].includes(destino);
+        [menuPerfil, menuActividades, menuProgreso, menuAcompanamiento].forEach(menu => {
+            if (!menu) return;
+            menu.classList.remove("menu-activo");
+            menu.removeAttribute("aria-current");
+        });
+        const activo = esActividades ? menuActividades : esProgreso ? menuProgreso : esAcompanamiento ? menuAcompanamiento : menuPerfil;
+        if (activo) { activo.classList.add("menu-activo"); activo.setAttribute("aria-current", "page"); }
     }
 
     function mostrarPantalla() {
@@ -72,7 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
             destino === "#perfiles" ||
             destino === "#crear-perfil" ||
             destino === "#configuracion-inicial" ||
-            destino === "#actividades";
+            destino === "#actividades" ||
+            destino === "#progreso" || destino === "#historial" || destino === "#aspectos-logros" || destino === "#acompanamiento" || destino === "#vincular-aula" || destino === "#acompanamiento-actividad";
 
         if (pantallaFamiliar &&
             (!cuenta || cuenta.rol !== "familiar")) {
@@ -82,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Comprobar que exista un perfil seleccionado
         if ((destino === "#actividades" ||
-            destino === "#configuracion-inicial") &&
+            destino === "#configuracion-inicial" || destino === "#progreso" || destino === "#historial" || destino === "#aspectos-logros" || destino === "#acompanamiento" || destino === "#vincular-aula" || destino === "#acompanamiento-actividad") &&
             !ConectaDemo.perfilActivo()) {
             window.location.hash = "#perfiles";
             return;
@@ -100,6 +92,12 @@ document.addEventListener("DOMContentLoaded", function () {
         perfiles.hidden = true;
         crearPerfil.hidden = true;
         configuracionInicial.hidden = true;
+        progreso.hidden = true;
+        historial.hidden = true;
+        aspectosLogros.hidden = true;
+        acompanamiento.hidden = true;
+        vincularAula.hidden = true;
+        fichaAcompanamiento.hidden = true;
 
         // Ocultar las vistas del módulo de perfiles
         perfilesContenido.hidden = true;
@@ -127,6 +125,15 @@ document.addEventListener("DOMContentLoaded", function () {
             actividades.hidden = false;
             actualizarMenu(destino);
 
+        } else if (destino === "#acompanamiento" || destino === "#vincular-aula" || destino === "#acompanamiento-actividad") {
+            perfiles.hidden = false;
+            (destino === "#acompanamiento" ? acompanamiento : destino === "#vincular-aula" ? vincularAula : fichaAcompanamiento).hidden = false;
+            actualizarMenu(destino);
+        } else if (destino === "#progreso" || destino === "#historial" || destino === "#aspectos-logros") {
+            perfiles.hidden = false;
+            const vista = destino === "#progreso" ? progreso : destino === "#historial" ? historial : aspectosLogros;
+            vista.hidden = false;
+            actualizarMenu(destino);
         } else {
             bienvenida.hidden = false;
             caracteristicas.hidden = false;

@@ -351,16 +351,13 @@
                         </a>
 
                         <!-- Progreso -->
-                        <span class="menu-progreso">
-
+                        <a href="#progreso" class="menu-progreso">
                             <img src="../assets/icons/nav-progreso.svg" alt="" class="menu-icono">
-
                             <span>Progreso</span>
-
-                        </span>
+                        </a>
 
                         <!-- Acompañamiento / Más -->
-                        <span class="menu-mas">
+                        <a href="#acompanamiento" class="menu-mas menu-acompanamiento">
 
                             <img src="../assets/icons/nav-mas.svg" alt="" class="menu-icono">
 
@@ -372,7 +369,7 @@
                                 Más
                             </span>
 
-                        </span>
+                        </a>
 
                     </nav>
 
@@ -471,6 +468,61 @@
                         </div>
                     </section>
 
+                    <!-- HU-19: PERSONALIZACIÓN PREVIA AL INICIO -->
+                    <section id="actividad-personalizacion" class="actividad-informacion actividad-personalizacion"
+                        aria-labelledby="actividad-personalizacion-titulo" hidden>
+                        <h3 id="actividad-personalizacion-titulo" tabindex="-1">Personalizar actividad</h3>
+                        <p id="actividad-personalizacion-nombre"></p>
+                        <p id="actividad-personalizacion-perfil" class="actividad-nota"></p>
+                        <fieldset class="personalizacion-grupo">
+                            <legend>Nivel de dificultad</legend>
+                            <div id="actividad-niveles" class="personalizacion-opciones"></div>
+                        </fieldset>
+                        <fieldset class="personalizacion-grupo">
+                            <legend>Modalidad de apoyo</legend>
+                            <div class="personalizacion-opciones">
+                                <label class="personalizacion-opcion"><input type="checkbox"
+                                        id="actividad-modalidad-visual" checked disabled> Visual</label>
+                                <label class="personalizacion-opcion"><input type="checkbox"
+                                        id="actividad-modalidad-sonora"> Sonora</label>
+                                <label class="personalizacion-opcion"><input type="checkbox"
+                                        id="actividad-modalidad-interactiva" checked disabled> Interactiva</label>
+                            </div>
+                            <p class="actividad-nota">La lectura de instrucciones seguirá disponible por accesibilidad.
+                            </p>
+                        </fieldset>
+                        <p class="actividad-nota">
+                            La dificultad seleccionada se aplicará únicamente
+                            a esta actividad. El nivel configurado en el perfil
+                            del niño permanecerá sin cambios.
+                        </p>
+
+                        <input type="checkbox" id="actividad-guardar-preferencias" hidden>
+
+                        <p id="actividad-personalizacion-error" role="alert" hidden></p>
+                        <div class="actividad-acciones">
+                            <button type="button" id="actividad-personalizacion-guardar"
+                                class="btn btn-primario">Guardar y empezar</button>
+                            <button type="button" id="actividad-personalizacion-omitir"
+                                class="btn btn-secundario">Omitir</button>
+                            <button type="button" id="actividad-personalizacion-cancelar"
+                                class="btn btn-secundario">Cancelar</button>
+                        </div>
+                    </section>
+                    <section id="actividad-confirmacion" class="actividad-informacion"
+                        aria-labelledby="actividad-confirmacion-titulo" hidden>
+                        <h3 id="actividad-confirmacion-titulo" tabindex="-1">Actividad preparada</h3>
+                        <p id="actividad-confirmacion-resumen"></p>
+                        <div class="actividad-acciones">
+                            <button type="button" id="actividad-confirmacion-iniciar" class="btn btn-primario">Iniciar
+                                actividad</button>
+                            <button type="button" id="actividad-confirmacion-editar"
+                                class="btn btn-secundario">Modificar configuración</button>
+                            <button type="button" id="actividad-confirmacion-cancelar" class="btn btn-secundario">Volver
+                                a la actividad</button>
+                        </div>
+                    </section>
+
                     <!-- HU-12: INICIO DE ACTIVIDAD -->
                     <!-- HU-12, HU-13 Y HU-14: INSTRUCCIONES DE ACTIVIDAD -->
                     <section id="actividad-ejecucion" class="actividad-informacion actividad-pasos"
@@ -521,7 +573,7 @@
                             </button>
                         </div>
 
-                        <!-- EJERCICIO INTERACTIVO: ENCUENTRA EL IGUAL -->
+                        <!-- EJERCICIOS INTERACTIVOS: NIVELES 1, 2 Y 3 -->
                         <div id="actividad-igual-ejercicio" class="actividad-igual-ejercicio" hidden>
                             <h4 id="actividad-igual-pregunta"></h4>
                             <div id="actividad-igual-modelo" class="actividad-igual-modelo"></div>
@@ -529,8 +581,10 @@
                                 aria-label="Opciones de respuesta"></div>
                             <p id="actividad-igual-mensaje" role="status" aria-live="polite"></p>
                             <div class="actividad-igual-herramientas">
-                                <button type="button" id="actividad-igual-ayuda"
-                                    class="btn btn-secundario">Ayuda</button>
+                                <button id="actividad-igual-ayuda" class="btn" type="button">
+                                    <img src="../assets/icons/ayuda.svg" alt="">
+                                    <span>Ayuda</span>
+                                </button>
                                 <button type="button" id="actividad-igual-escuchar"
                                     class="btn btn-secundario actividad-boton-escuchar">
                                     <img src="../assets/icons/escuchar-instruccion.svg" alt="" aria-hidden="true">
@@ -541,30 +595,213 @@
 
                         <!-- FELICITACIÓN Y RESULTADO FINAL -->
                         <div id="actividad-igual-resultado" class="actividad-igual-resultado" hidden>
+
                             <h4 id="actividad-igual-resultado-titulo" tabindex="-1"></h4>
+
                             <img id="actividad-igual-resultado-imagen" src="../assets/images/etapa-completada.png"
                                 alt="Ilustración de felicitación">
+
                             <p id="actividad-igual-resultado-texto"></p>
+
                             <button type="button" id="actividad-igual-continuar" class="btn btn-primario">
                                 Continuar
                             </button>
-                            <button type="button" id="actividad-igual-repetir" class="btn btn-secundario" hidden>
+
+                            <button type="button" id="actividad-necesito-descanso" class="btn btn-secundario">
+                                Necesito un descanso
+                            </button>
+
+                            <button type="button" id="actividad-igual-repetir" class="btn btn-secundario">
                                 Repetir actividad
                             </button>
-                            <button type="button" id="actividad-igual-volver" class="btn btn-primario" hidden>
-                                Volver a actividades
+
+                        </div>
+
+                        <!-- HU-18: PANTALLA DE DESCANSO -->
+                        <div id="actividad-descanso" class="actividad-descanso" hidden>
+
+                            <h4 id="actividad-descanso-titulo" tabindex="-1">
+                                Descansemos
+                            </h4>
+
+                            <img src="../assets/images/descanso.png" alt="Estrella descansando sobre una nube"
+                                class="actividad-descanso-imagen">
+
+                            <p>Tu avance está guardado.</p>
+
+                            <button type="button" id="actividad-reanudar" class="btn btn-primario">
+                                Reanudar
                             </button>
+
                         </div>
 
                         <p id="actividad-paso-final" class="actividad-nota" role="status" hidden></p>
 
                         <button type="button" id="actividad-salir" class="btn btn-secundario">
-                            Volver al catálogo
+                            Volver a actividades
                         </button>
                     </section>
 
                 </section>
+                <!-- PANTALLA DE PROGRESO -->
+                <section id="progreso" class="perfiles-contenido progreso-contenido" hidden>
 
+                    <header class="progreso-encabezado">
+                        <h2 id="progreso-titulo">Progreso del niño</h2>
+                        <p id="progreso-subtitulo">
+                            Consulta las actividades y avances registrados.
+                        </p>
+                    </header>
+
+                    <div class="progreso-resumen">
+                        <article class="progreso-tarjeta">
+                            <span>Actividades completadas</span>
+                            <strong id="progreso-completadas">0</strong>
+                        </article>
+
+                        <article class="progreso-tarjeta">
+                            <span>Nivel actual</span>
+                            <strong id="progreso-nivel">1</strong>
+                        </article>
+
+                        <article class="progreso-tarjeta">
+                            <span>Días con práctica</span>
+                            <strong id="progreso-dias">0</strong>
+                        </article>
+                    </div>
+
+                    <section class="progreso-grafica">
+                        <h3>Evolución de actividades</h3>
+                        <div id="progreso-visualizacion">
+                            <p>Aún no hay actividades registradas.</p>
+                        </div>
+                    </section>
+
+                    <div class="progreso-accesos">
+                        <a href="#historial" class="progreso-acceso">
+                            <span>Historial de actividades</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="#aspectos-logros" class="progreso-acceso">
+                            <span>Aspectos y logros</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- HU-35: ASPECTOS POR REFORZAR Y LOGROS -->
+                <section id="aspectos-logros" class="perfiles-contenido progreso-contenido" hidden>
+                    <a href="#progreso" class="btn btn-secundario">Volver</a>
+                    <h2 id="aspectos-titulo">Aspectos y logros</h2>
+                    <div class="aspectos-distribucion">
+                        <section class="aspectos-panel" aria-labelledby="reforzar-titulo">
+                            <h3 id="reforzar-titulo">Por reforzar</h3>
+                            <p class="aspectos-intro">Posibles opciones de práctica basadas en los reintentos
+                                registrados.</p>
+                            <div id="aspectos-lista"></div>
+                        </section>
+                        <section class="aspectos-panel" aria-labelledby="logros-titulo">
+                            <h3 id="logros-titulo">Logros</h3>
+                            <div id="logros-lista" class="logros-cuadricula"></div>
+                            <p id="logros-contador" class="logros-contador"></p>
+                        </section>
+                    </div>
+                </section>
+
+
+                <!-- HU-42: ACOMPAÑAMIENTO FAMILIAR Y VINCULACIÓN -->
+                <section id="acompanamiento" class="perfiles-contenido acompanamiento-contenido" hidden>
+                    <h2 id="acompanamiento-titulo">Acompañamiento familiar</h2>
+                    <div class="acompanamiento-perfil" id="acompanamiento-perfil"></div>
+                    <div class="acompanamiento-columnas">
+                        <section>
+                            <h3>Para reforzar</h3>
+                            <p>Recomendadas según lo que le costó más</p>
+                            <div id="acompanamiento-reforzar" class="acompanamiento-lista"></div>
+                        </section>
+                        <section>
+                            <h3>Actividades del hogar</h3>
+                            <p>Indicadas por su docente</p>
+                            <div id="acompanamiento-hogar" class="acompanamiento-lista"></div>
+                        </section>
+                    </div>
+                    <div class="acompanamiento-acciones"><a class="btn acompanamiento-boton"
+                            href="#vincular-aula">Vincular con aula</a></div>
+                    <div id="acompanamiento-aulas" class="acompanamiento-aulas" aria-live="polite"></div>
+                </section>
+                <!-- Ficha de acompañamiento: selección orientada a familias -->
+                <section id="acompanamiento-actividad" class="perfiles-contenido acompanamiento-contenido" hidden>
+                    <a class="vincular-volver" href="#acompanamiento">← Volver</a>
+                    <h2>Actividad seleccionada</h2>
+                    <div class="acompanamiento-ficha-grid">
+                        <article class="acompanamiento-ficha-actividad">
+                            <img id="acompanamiento-ficha-imagen" alt=""
+                                src="../assets/images/actividad-igual-preview.png">
+                            <h3 id="acompanamiento-ficha-nombre"></h3>
+                            <p id="acompanamiento-ficha-nivel"></p>
+                        </article>
+                        <section class="acompanamiento-ficha-guia" aria-label="Cómo acompañar">
+                            <h3>Cómo acompañar</h3>
+                            <article><strong>Antes</strong>
+                                <p>Prepara un lugar tranquilo y explica la actividad con calma.</p>
+                            </article>
+                            <article><strong>Durante</strong>
+                                <p>Da tiempo para observar y responder. Ofrece apoyo sin elegir por el niño.</p>
+                            </article>
+                            <article><strong>Después</strong>
+                                <p>Reconoce su esfuerzo y conversen sobre lo que practicó.</p>
+                            </article>
+                        </section>
+                    </div>
+                    <p id="acompanamiento-ficha-error" role="alert" hidden></p>
+                    <button type="button" class="btn btn-primario acompanamiento-ficha-iniciar"
+                        id="acompanamiento-ficha-iniciar">Iniciar actividad</button>
+                </section>
+                <section id="vincular-aula" class="perfiles-contenido acompanamiento-contenido" hidden>
+                    <div class="vincular-tarjeta">
+                        <a href="#acompanamiento" class="vincular-volver">← Volver</a>
+                        <h2>Vincular con aula</h2>
+                        <p>Ingresa el código que te dio el docente</p>
+                        <form id="vincular-formulario" novalidate>
+                            <label for="vincular-codigo">Código del aula</label>
+                            <input id="vincular-codigo" autocomplete="off" placeholder="AULA-123" maxlength="40"
+                                aria-describedby="vincular-error">
+                            <p id="vincular-error" class="vincular-error" role="alert" hidden></p>
+                            <button type="submit" class="btn btn-primario vincular-enviar">Vincular</button>
+                        </form>
+                        <div id="vincular-confirmacion" hidden>
+                            <h3>Confirmar vinculación</h3>
+                            <p id="vincular-aula-datos"></p>
+                            <p>¿Autorizas a este docente a asignar actividades y consultar el progreso de este niño?</p>
+                            <div class="vincular-opciones">
+                                <button id="vincular-cancelar" type="button"
+                                    class="btn btn-secundario">Cancelar</button>
+                                <button id="vincular-confirmar" type="button"
+                                    class="btn btn-primario">Confirmar</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANTALLA DE HISTORIAL -->
+                <section id="historial" class="perfiles-contenido progreso-contenido" hidden>
+
+                    <a href="#progreso" class="btn btn-secundario">
+                        Volver
+                    </a>
+
+                    <h2>Historial de actividades</h2>
+
+                    <div class="historial-distribucion">
+                        <div id="historial-lista" aria-label="Actividades registradas">
+                        </div>
+
+                        <section id="historial-detalle" aria-label="Detalle de actividad">
+                            <p>Selecciona una actividad para ver sus detalles.</p>
+                        </section>
+                    </div>
+                </section>
 
             </div>
 
@@ -771,11 +1008,15 @@
 
     <!-- JavaScript -->
     <script src="../js/demo-storage.js" defer></script>
+    <script src="../js/vinculacion-storage.js" defer></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/auth.js" defer></script>
     <script src="../js/perfil.js" defer></script>
     <script src="../js/configuracion.js" defer></script>
     <script src="../js/actividades.js" defer></script>
+    <script src="../js/progreso.js" defer></script>
+    <script src="../js/aspectos-logros.js" defer></script>
+    <script src="../js/acompanamiento.js" defer></script>
 </body>
 
 </html>

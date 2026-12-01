@@ -676,4 +676,133 @@
         width: 100%;
     }
 
+    /* HU-15 A HU-18: NIVEL 2 MOBILE */
+    .actividad-colores-destinos,
+    .actividad-colores-origen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actividad-color-destino {
+        min-height: 95px;
+    }
+
+    .actividad-colores-secuencia img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .actividad-colores-secuencia {
+        gap: 5px;
+    }
+
+    .actividad-colores-opciones:not(.actividad-colores-clasificacion) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* HU-19 */
+    .personalizacion-opciones {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .personalizacion-opcion {
+        width: 100%;
+    }
+
+    .actividad-personalizacion .actividad-acciones,
+    #actividad-confirmacion .actividad-acciones {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* HU-11 y HU-15 a HU-18: ajustes móviles de vista previa y memoria */
+@media screen and (max-width: 600px) {
+    .actividad-detalle-vista-previa {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        padding: 0;
+    }
+
+    .actividad-detalle-vista-previa img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .serie-fila img {
+        width: 60px;
+        height: 64px;
+        max-width: 23%;
+    }
+
+    .serie-elemento {
+        min-height: 110px;
+    }
+
+    /* HU-11: PREVISUALIZACIÓN EN MÓVIL */
+
+    .actividad-detalle-vista-previa {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .actividad-detalle-vista-previa img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: cover;
+    }
+}
+
+/* PROGRESO RESPONSIVE */
+
+@media (max-width: 900px) {
+    .progreso-resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .historial-distribucion {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .progreso-contenido {
+        padding: 95px 5% 115px;
+    }
+
+    .progreso-encabezado h2 {
+        font-size: 24px;
+    }
+
+    .progreso-resumen {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .progreso-tarjeta {
+        min-height: 105px;
+        padding: 18px;
+    }
+
+    .progreso-grafica {
+        min-height: 220px;
+        padding: 18px;
+    }
+
+    .progreso-accesos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .progreso-acceso {
+        min-height: 72px;
+    }
 }
