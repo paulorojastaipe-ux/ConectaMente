@@ -2773,3 +2773,21 @@ a.progreso-acceso:hover {
     border-radius: 12px;
     margin: 0 auto 16px;
 }
+
+/* HU-45: acceso directo desde Actividades del hogar. */
+.acompanamiento-realizar {
+    border: 1px solid #dce5f3;
+    border-radius: 9px;
+    background: #eaf0fd;
+    color: #2457c6;
+    padding: 10px 13px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.acompanamiento-realizar:focus-visible {
+    outline: 3px solid #2457c6;
+    outline-offset: 2px;
+}

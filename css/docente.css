@@ -1,0 +1,501 @@
+/* HU-43: estilos independientes del módulo familiar. */
+.docente-pantalla {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    min-height: 100vh;
+    background: #f6f9ff;
+    color: #1f2a44;
+    font-family: Lexend, sans-serif
+}
+
+.docente-pantalla[hidden] {
+    display: none !important
+}
+
+.docente-menu {
+    background: #fff;
+    padding: 24px 16px;
+    border-right: 1px solid #dce5f3;
+    display: flex;
+    flex-direction: column;
+    gap: 28px
+}
+
+.docente-marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700
+}
+
+.docente-marca img {
+    width: 27px;
+    height: 27px
+}
+
+.docente-menu nav a {
+    display: block;
+    text-decoration: none;
+    background: #eaf0fd;
+    border: 1px solid #b7c9fa;
+    border-radius: 10px;
+    padding: 12px;
+    color: #2457c6;
+    font-weight: 600;
+    font-size: 13px
+}
+
+.docente-salir {
+    margin-top: auto;
+    border: 1px solid #dce5f3;
+    background: white;
+    padding: 11px;
+    border-radius: 10px;
+    color: #2457c6;
+    cursor: pointer
+}
+
+.docente-contenido {
+    padding: 28px clamp(18px, 5vw, 70px)
+}
+
+.docente-superior {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px
+}
+
+.docente-cuenta {
+    background: #fff;
+    border: 1px solid #dce5f3;
+    border-radius: 8px;
+    padding: 8px 14px
+}
+
+.docente-contenido h2 {
+    font-size: 26px;
+    margin: 18px 0 20px
+}
+
+.docente-columnas {
+    display: grid;
+    grid-template-columns: minmax(270px, 400px) minmax(260px, 380px);
+    gap: 24px;
+    align-items: start
+}
+
+.docente-tarjeta {
+    background: white;
+    border: 1px solid #dce5f3;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.docente-tarjeta h3 {
+    font-size: 18px;
+    margin: 0 0 6px
+}
+
+.docente-tarjeta label {
+    font-size: 12px;
+    font-weight: 600
+}
+
+.docente-tarjeta input,
+.docente-tarjeta select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5f3;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+    font-size: 13px;
+    color: #1f2a44
+}
+
+.docente-amarillo {
+    background: #ffc933;
+    border: 0;
+    border-radius: 9px;
+    padding: 13px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px
+}
+
+.docente-exito {
+    background: #e3f5f1;
+    border-radius: 10px;
+    padding: 14px;
+    color: #27644d;
+    font-weight: 600;
+    margin: 0 0 12px
+}
+
+.docente-resultado .docente-tarjeta h3 {
+    color: #2457c6;
+    font-size: 15px
+}
+
+.docente-resultado strong {
+    font-size: 25px;
+    color: #2457c6
+}
+
+.docente-copiar {
+    width: 100%;
+    background: white;
+    border: 1px solid #dce5f3;
+    color: #2457c6;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: 600
+}
+
+.docente-resultado>p:last-child {
+    font-size: 12px
+}
+
+.docente-error {
+    color: #b42318;
+    font-size: 12px
+}
+
+.docente-listado {
+    margin-top: 34px;
+    max-width: 805px
+}
+
+.docente-listado h3 {
+    font-size: 17px
+}
+
+.docente-aula-fila {
+    background: white;
+    border: 1px solid #dce5f3;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 9px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px
+}
+
+@media(max-width:750px) {
+    .docente-pantalla {
+        grid-template-columns: 1fr
+    }
+
+    .docente-menu {
+        border-right: 0;
+        border-bottom: 1px solid #dce5f3;
+        gap: 12px
+    }
+
+    .docente-salir {
+        margin-top: 0
+    }
+
+    .docente-columnas {
+        grid-template-columns: 1fr
+    }
+
+    .docente-contenido {
+        padding: 20px
+    }
+
+    .docente-aula-fila {
+        flex-direction: column
+    }
+}
+
+/* HU-44: estilos aislados de la vista de estudiantes */
+.docente-detalle-subtitulo {
+    margin-top: -10px;
+    margin-bottom: 26px;
+    font-size: 12px;
+    color: #4a5568;
+}
+
+.docente-detalle-columnas {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(240px, 1fr);
+    gap: 24px;
+    max-width: 950px;
+}
+
+.docente-detalle-columnas h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.docente-estudiantes-lista {
+    display: grid;
+    gap: 10px;
+}
+
+.docente-estudiante-fila {
+    background: #fff;
+    border: 1px solid #dce5f3;
+    border-radius: 11px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.docente-ver-progreso {
+    width: auto;
+    margin: 0;
+    font-size: 12px;
+    padding: 9px 12px;
+}
+
+.docente-seguimiento-vacio {
+    background: #fff;
+    border: 1px solid #dce5f3;
+    border-radius: 11px;
+    padding: 18px;
+    color: #4a5568;
+    font-size: 13px;
+}
+
+.docente-enlace {
+    color: #2457c6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.docente-abrir-aula {
+    background: #eaf0fd;
+    color: #2457c6;
+    border: 1px solid #dce5f3;
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.docente-progreso-detalle {
+    margin-top: 24px;
+    max-width: 460px;
+}
+
+.docente-progreso-detalle[hidden] {
+    display: none !important;
+}
+
+@media(max-width:750px) {
+    .docente-detalle-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .docente-aula-fila {
+        align-items: flex-start;
+    }
+}
+
+/* HU-45/HU-47: estilos aislados del módulo docente */
+.docente-asignar-columnas {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(320px, 1fr);
+    gap: 18px;
+    max-width: 980px;
+    align-items: start;
+}
+
+.docente-asignar-columnas [hidden] {
+    display: none !important;
+}
+
+.docente-asignacion-fila {
+    display: grid;
+    grid-template-columns: auto minmax(65px, 1fr) minmax(110px, 1.5fr) minmax(90px, 1fr);
+    gap: 8px;
+    align-items: center;
+    border: 1px solid #dce5f3;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.docente-asignacion-fila input {
+    width: auto;
+}
+
+.docente-asignacion-fila select {
+    padding: 8px;
+    min-width: 0;
+}
+
+.docente-resumen {
+    background: #eaf0fd;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.docente-resumen p {
+    margin: 4px 0;
+}
+
+.docente-detalle-acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    max-width: 450px;
+}
+
+.docente-detalle-acciones>* {
+    flex: 1;
+    margin: 0;
+}
+
+.docente-estudiante-fila small {
+    display: block;
+    margin-top: 4px;
+    color: #4a5568;
+}
+
+.docente-estado {
+    background: #eaf0fd;
+    color: #2457c6;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.docente-exito-contenido {
+    max-width: 780px;
+}
+
+.docente-enlace-boton {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+@media(max-width:750px) {
+    .docente-asignar-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .docente-asignacion-fila {
+        grid-template-columns: auto 1fr;
+    }
+
+    .docente-detalle-acciones {
+        flex-wrap: wrap;
+    }
+}
+
+/* HU-45: espacio suficiente para los controles de asignación múltiple. */
+.docente-asignar-columnas {
+    grid-template-columns: minmax(280px, 0.9fr) minmax(440px, 1.4fr);
+    max-width: 1120px;
+    gap: 22px;
+}
+
+.docente-asignacion-fila {
+    grid-template-columns: 18px minmax(95px, 1fr) minmax(145px, 1.5fr) minmax(100px, 0.85fr);
+    gap: 10px;
+}
+
+.docente-asignacion-fila select {
+    width: 100%;
+    max-width: 100%;
+}
+
+@media (max-width: 1050px) {
+    .docente-asignar-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 540px) {
+    .docente-asignacion-fila {
+        grid-template-columns: 18px minmax(0, 1fr);
+    }
+
+    .docente-asignacion-fila select {
+        grid-column: 2;
+    }
+}
+
+/* HU-45: presentación de confirmación, aislada de otras pantallas. */
+.docente-exito-contenido .docente-exito-imagen {
+    display: block;
+    width: 160px;
+    height: auto;
+    margin: 22px auto 10px;
+    object-fit: contain;
+}
+
+.docente-exito-contenido h2 {
+    margin-top: 12px;
+}
+
+.docente-exito-contenido .docente-exito-mensaje {
+    gap: 12px;
+    padding: 16px;
+}
+
+.docente-exito-contenido .docente-exito-mensaje p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.docente-exito-contenido .docente-exito-estado {
+    background: #f6f9ff;
+    border-radius: 8px;
+    color: #2457c6;
+    padding: 10px 12px;
+}
+
+.docente-exito-contenido .docente-enlace-boton {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* HU-45: pantalla de asignación registrada */
+
+#docente-asignacion-exito .docente-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Contenido centrado como en Figma */
+#docente-asignacion-exito .docente-contenido>* {
+    width: 100%;
+    max-width: 640px;
+}
+
+/* Tamaño controlado de la ilustración */
+#docente-asignacion-exito img[src*="asignacion-exito"] {
+    display: block;
+    width: 120px;
+    height: 120px;
+    max-width: 120px;
+    object-fit: contain;
+    margin: 0 auto 24px;
+}

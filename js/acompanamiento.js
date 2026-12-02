@@ -68,7 +68,38 @@ document.addEventListener("DOMContentLoaded", function () {
                 false
             ));
         }
-        hogar.append(elemento("Todavía no hay actividades asignadas", "Las asignaciones del docente se incorporarán en HU-45.", false));
+        const cuentaFamiliar = ConectaDemo.cuentaActual();
+        const asignaciones = ConectaDemo.obtenerAsignaciones().filter(a =>
+            a.cuentaId === cuentaFamiliar?.id && a.perfilId === perfil.id &&
+            ConectaDemo.vinculosPerfilActivo().some(v => v.aulaId === a.aulaId && v.docenteId === a.docenteId));
+        if (asignaciones.length) {
+            asignaciones.slice().reverse().forEach(a => {
+                const fila = elemento(
+                    ({ 1: "Encuentra el igual", 2: "Ordena los colores", 3: "Recuerda la serie" })[a.actividadId],
+                    "Nivel " + a.nivel + " · " + ConectaDemo.estadoAsignacion(a), false
+                );
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.className = "acompanamiento-realizar";
+                const estado = ConectaDemo.estadoAsignacion(a);
+                boton.textContent = estado === "Completado" ? "✓ Completada" : estado === "En curso" ? "Reanudar actividad" : "Realizar actividad";
+                if (estado === "Completado") {
+                    boton.disabled = true;
+                    boton.setAttribute("aria-label", "Actividad completada: " + (({ 1: "Encuentra el igual", 2: "Ordena los colores", 3: "Recuerda la serie" })[a.actividadId] || "Actividad"));
+                }
+                boton.addEventListener("click", function () {
+                    sessionStorage.setItem("conecta_abrir_asignacion", JSON.stringify({
+                        id: a.id, actividadId: a.actividadId, nivel: a.nivel,
+                        cuentaId: a.cuentaId, perfilId: a.perfilId
+                    }));
+                    location.hash = "#actividades";
+                });
+                fila.append(boton);
+                hogar.append(fila);
+            });
+        } else {
+            hogar.append(elemento("Todavía no hay actividades asignadas", "Las asignaciones del docente aparecerán aquí.", false));
+        }
         const lista = document.getElementById("acompanamiento-aulas");
         lista.replaceChildren();
         ConectaDemo.vinculosPerfilActivo().forEach(v => {

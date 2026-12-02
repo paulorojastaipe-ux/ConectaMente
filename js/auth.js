@@ -230,17 +230,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 window.location.hash = "#perfiles";
 
             } else if (cuenta.rol === "docente") {
-
-                mensajeLogin.textContent =
-                    "Bienvenido al prototipo, " +
-                    cuenta.nombre +
-                    ". El área Docente se implementará " +
-                    "en las siguientes historias de usuario.";
-
-                mensajeLogin.hidden = false;
-
                 formularioLogin.reset();
-
+                mensajeLogin.textContent = "";
+                mensajeLogin.hidden = true;
+                window.location.hash = "#docente-aulas";
             }
 
         } catch (error) {

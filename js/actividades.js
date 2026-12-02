@@ -40,6 +40,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     ];
 
+    // Puente exclusivo de asignaciones docentes; no cambia el catálogo ni los intentos.
+    let asignacionEnApertura = null;
+    function asignacionPendienteActual() {
+        return asignacionEnApertura && actividadActual &&
+            Number(asignacionEnApertura.actividadId) === actividadActual.id
+            ? asignacionEnApertura : null;
+    }
+
     const titulo = document.getElementById("actividades-titulo");
     const resumen = document.getElementById("actividades-resumen");
     const catalogoContenedor = document.getElementById("actividades-catalogo");
@@ -104,6 +112,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const textoResultado = document.getElementById("actividad-igual-resultado-texto");
     const botonContinuar = document.getElementById("actividad-igual-continuar");
     const botonRepetir = document.getElementById("actividad-igual-repetir");
+    const botonDescanso = document.getElementById("actividad-necesito-descanso");
+    const panelDescanso = document.getElementById("actividad-descanso");
+    const botonReanudar = document.getElementById("actividad-reanudar");
+    const tituloDescanso = document.getElementById("actividad-descanso-titulo");
 
     /* HU-19: nivel temporal por actividad; el nivel del perfil no cambia salvo autorización y consentimiento. */
     const personalizacion = document.getElementById("actividad-personalizacion");
@@ -125,7 +137,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
         const config = ConectaDemo.configuracionActual();
-        nivelActividad = Number(config && config.nivel) || actividadActual.nivel;
+        const asignacion = asignacionPendienteActual();
+        nivelActividad = asignacion && actividadActual.id === 1
+            ? Number(asignacion.nivel) : (Number(config && config.nivel) || actividadActual.nivel);
         modalidadAudio = false;
         modalidadSonora.checked = false;
         guardarPreferencias.checked = false;
@@ -146,6 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const radio = document.createElement("input");
             radio.type = "radio"; radio.name = "nivel-actividad"; radio.value = String(nivel);
             radio.checked = nivel === nivelActividad;
+            if (asignacion && actividadActual.id === 1) radio.disabled = nivel !== nivelActividad;
             radio.addEventListener("change", function () { nivelActividad = nivel; });
             etiqueta.append(radio, document.createTextNode(" Nivel " + nivel));
             opcionesNivel.appendChild(etiqueta);
@@ -169,9 +184,10 @@ document.addEventListener("DOMContentLoaded", function () {
             Number(configuracion && configuracion.nivel) ||
             actividadActual.nivel;
 
-        const nivelElegido = actividadActual.id !== 1 ? 1 : (omitir
-            ? nivelAnterior
-            : Number(nivelActividad));
+        const asignacion = asignacionPendienteActual();
+        const nivelElegido = actividadActual.id !== 1 ? 1 : (asignacion
+            ? Number(asignacion.nivel)
+            : omitir ? nivelAnterior : Number(nivelActividad));
 
         if (!nivelesPermitidos.includes(nivelElegido)) {
             errorPersonalizacion.textContent =
@@ -348,6 +364,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!pendiente) return false;
         const intento = ConectaDemo.reanudarIntento(pendiente.id);
         if (!intento) return false;
+        modalidadAudio = localStorage.getItem("conectamente_audio_intento_" + intento.id) === "true";
         mostrarEjecucion(actividad, intento);
         return true;
     }
@@ -385,6 +402,7 @@ document.addEventListener("DOMContentLoaded", function () {
         boton.textContent = "Ver";
         boton.setAttribute("aria-label", "Ver información de " + actividad.nombre);
         boton.addEventListener("click", function () {
+            asignacionEnApertura = null;
             botonAnterior = boton;
             mostrarDetalle(actividad);
         });
@@ -877,7 +895,30 @@ document.addEventListener("DOMContentLoaded", function () {
                         copia.imagen = "../assets/images/instruccion-etapa-3-nivel2.png";
                     }
                 } else if (nivel === 3) {
-                    copia.opciones = [...etapa.opciones, "perro", "conejo"];
+                    if (i === 0) {
+                        copia.instruccion = "Observa los cinco animales. Encuentra al zorro.";
+                        copia.pregunta = "Toca al zorro";
+                        copia.modelo = null;
+                        copia.opciones = ["gato", "perro", "conejo", "oso", "zorro"];
+                        copia.correcta = "zorro";
+                        copia.ayuda = "Busca el animal naranja con orejas puntiagudas y cola grande.";
+                        copia.imagen = "../assets/images/instruccion-etapa-1-nivel3.png";
+                    } else if (i === 1) {
+                        copia.tipo = "unir-mitades";
+                        copia.instruccion = "Une cada cabeza con el cuerpo del mismo animal.";
+                        copia.pregunta = "Une las cuatro cabezas con sus cuerpos";
+                        copia.modelo = null;
+                        copia.ayuda = "Elige una cabeza y después el cuerpo que le corresponde.";
+                        copia.imagen = "../assets/images/instruccion-etapa-2-nivel3.png";
+                    } else {
+                        copia.instruccion = "Observa los animales y descubre cuál aparece más veces.";
+                        copia.pregunta = "¿Qué animal aparece más veces?";
+                        copia.modelo = null;
+                        copia.opciones = ["zorro", "conejo", "oso", "perro"];
+                        copia.correcta = "zorro";
+                        copia.ayuda = "Cuenta los zorros, conejos, osos y perros. ¿Cuál aparece tres veces?";
+                        copia.imagen = "../assets/images/instruccion-etapa-3-nivel3.png";
+                    }
                 }
                 return copia;
             });
@@ -920,27 +961,66 @@ document.addEventListener("DOMContentLoaded", function () {
         gato: "../assets/images/animal-gato.png",
         perro: "../assets/images/animal-perro.png",
         conejo: "../assets/images/animal-conejo.png",
-        oso: "../assets/images/animal-oso.png"
+        oso: "../assets/images/animal-oso.png",
+        zorro: "../assets/images/animal-zorro-nivel3.png"
     };
 
     function detenerLectura() {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
-    function leerTexto(texto) {
-        if (!("speechSynthesis" in window)) {
-            pasoFinal.textContent = "La lectura en voz alta no está disponible en este navegador.";
-            pasoFinal.hidden = false;
-            return;
+
+    let vocesLectura = [];
+
+    function actualizarVocesLectura() {
+        if ("speechSynthesis" in window) {
+            vocesLectura = window.speechSynthesis.getVoices();
         }
-        detenerLectura();
-        const voz = new SpeechSynthesisUtterance(texto);
-        voz.lang = "es-PE";
-        voz.rate = 0.9;
-        window.speechSynthesis.speak(voz);
     }
 
+    actualizarVocesLectura();
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.addEventListener(
+            "voiceschanged",
+            actualizarVocesLectura
+        );
+    }
+
+    function leerTexto(texto) {
+        if (!("speechSynthesis" in window)) {
+            console.warn("La lectura en voz alta no está disponible.");
+            return;
+        }
+
+        detenerLectura();
+        actualizarVocesLectura();
+
+        const lectura = new SpeechSynthesisUtterance(texto);
+
+        const vozEspanol = vocesLectura.find(voz =>
+            voz.name.toLowerCase().includes("microsoft sabina")
+        ) || vocesLectura.find(voz =>
+            voz.lang.toLowerCase().startsWith("es-mx")
+        ) || vocesLectura.find(voz =>
+            voz.lang.toLowerCase().startsWith("es")
+        );
+
+        if (vozEspanol) {
+            lectura.voice = vozEspanol;
+        }
+
+        lectura.lang = vozEspanol ? vozEspanol.lang : "es-MX";
+        lectura.rate = 0.95;
+        lectura.pitch = 1.12;
+        lectura.volume = 1;
+
+        window.speechSynthesis.speak(lectura);
+    }
+
+
     function ocultarPanelesIgual() {
+        panelDescanso.hidden = true;
         panelEjercicio.hidden = true;
         panelResultado.hidden = true;
         document.querySelector(".actividad-paso-tarjeta").hidden = false;
@@ -1021,8 +1101,13 @@ document.addEventListener("DOMContentLoaded", function () {
             modeloEjercicio.append(etiqueta, modeloImagen);
         }
         opcionesEjercicio.replaceChildren();
-        opcionesEjercicio.classList.remove("actividad-colores-clasificacion", "actividad-colores-opciones", "serie-opciones");
+        opcionesEjercicio.classList.remove("actividad-colores-clasificacion", "actividad-colores-opciones", "serie-opciones", "actividad-mitades", "actividad-cinco-opciones");
         modeloEjercicio.classList.remove("serie-modelo");
+        if (etapa.tipo === "unir-mitades") {
+            mostrarEjercicioMitades();
+            return;
+        }
+        if (etapa.opciones.length === 5) opcionesEjercicio.classList.add("actividad-cinco-opciones");
         etapa.opciones.forEach(function (animal, indice) {
             const boton = document.createElement("button");
             boton.type = "button";
@@ -1105,6 +1190,85 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             opcionesEjercicio.appendChild(boton);
         });
+    }
+
+    function mostrarEjercicioMitades() {
+        const animales = ["gato", "perro", "conejo", "oso"];
+        const cabezas = ["gato", "conejo", "perro", "oso"];
+        const cuerpos = ["perro", "oso", "gato", "conejo"];
+        let seleccion = null;
+        const completados = new Set();
+        opcionesEjercicio.classList.add("actividad-mitades");
+        mensajeEjercicio.textContent = "Selecciona una cabeza y luego su cuerpo correspondiente.";
+        const superiores = document.createElement("div");
+        superiores.className = "mitades-fila";
+        const inferiores = document.createElement("div");
+        inferiores.className = "mitades-fila";
+        const resultados = document.createElement("div");
+        resultados.className = "mitades-unidas";
+        const tituloSup = document.createElement("p");
+        tituloSup.textContent = "1. Elige una cabeza";
+        const tituloInf = document.createElement("p");
+        tituloInf.textContent = "2. Elige su cuerpo";
+        function pieza(animal, parte) {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "mitad-opcion";
+            boton.setAttribute("aria-label", (parte === "superior" ? "Cabeza de " : "Cuerpo de ") + animal);
+            const imagen = document.createElement("img");
+            imagen.src = "../assets/images/" + animal + "-" + parte + ".png";
+            imagen.alt = parte === "superior" ? "Cabeza de " + animal : "Cuerpo de " + animal;
+            boton.appendChild(imagen);
+            boton.addEventListener("click", function () {
+                if (respuestaBloqueada || completados.has(animal)) return;
+                if (parte === "superior") {
+                    seleccion = animal;
+                    superiores.querySelectorAll("button").forEach(b => b.classList.remove("seleccionada"));
+                    boton.classList.add("seleccionada");
+                    mensajeEjercicio.textContent = "Ahora selecciona el cuerpo correspondiente.";
+                    return;
+                }
+                if (!seleccion) {
+                    mensajeEjercicio.textContent = "Primero selecciona una cabeza.";
+                    return;
+                }
+                if (seleccion !== animal) {
+                    registrarRespuesta(false);
+                    mensajeEjercicio.textContent = "Estas mitades no corresponden. Inténtalo otra vez.";
+                    return;
+                }
+                registrarRespuesta(true);
+                completados.add(animal);
+                [superiores, inferiores].forEach(fila => fila.querySelectorAll("button").forEach(b => {
+                    if (b.dataset.animal === animal) b.disabled = true;
+                }));
+                const completo = document.createElement("div");
+                completo.className = "animal-mitades-completo";
+                ["superior", "inferior"].forEach(p => {
+                    const img = document.createElement("img");
+                    img.src = "../assets/images/" + animal + "-" + p + ".png";
+                    img.alt = p === "superior" ? "Parte superior de " + animal : "Parte inferior de " + animal;
+                    completo.appendChild(img);
+                });
+                const nombre = document.createElement("span");
+                nombre.textContent = animal;
+                completo.appendChild(nombre);
+                resultados.appendChild(completo);
+                seleccion = null;
+                superiores.querySelectorAll("button").forEach(b => b.classList.remove("seleccionada"));
+                if (completados.size === animales.length) {
+                    respuestaBloqueada = true;
+                    mostrarResultadoIgual(false);
+                } else {
+                    mensajeEjercicio.textContent = "¡Muy bien! " + completados.size + " de 4 animales unidos.";
+                }
+            });
+            boton.dataset.animal = animal;
+            return boton;
+        }
+        cabezas.forEach(animal => superiores.appendChild(pieza(animal, "superior")));
+        cuerpos.forEach(animal => inferiores.appendChild(pieza(animal, "inferior")));
+        opcionesEjercicio.append(tituloSup, superiores, tituloInf, inferiores, resultados);
     }
 
     function crearFiguraColor(color) {
@@ -1259,17 +1423,61 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!completada) {
             ConectaDemo.marcarEtapaResuelta(pasoActual + 1);
         } else {
+            const intentoFinalizado = ConectaDemo.intentoActivo();
             ConectaDemo.finalizarIntento();
+            if (intentoFinalizado) {
+                localStorage.removeItem("conectamente_audio_intento_" + intentoFinalizado.id);
+            }
             if (actividadActual.id === 1) {
                 ConectaDemo.registrarDificultadCompletada(actividadActual.id, nivelActividad || 1);
             }
         }
-        imagenResultado.src = actividadActual.id === 2 ? imagenFelicitacionColores
-            : actividadActual.id === 3 ? imagenFelicitacionSerie : imagenFelicitacion;
+        imagenResultado.src = actividadActual.id === 1 && nivelActividad === 3
+            ? "../assets/images/etapa-completada-nivel3.png"
+            : actividadActual.id === 2 ? imagenFelicitacionColores
+                : actividadActual.id === 3 ? imagenFelicitacionSerie : imagenFelicitacion;
         imagenResultado.alt = completada ? "Celebración por completar la actividad" : "Ilustración de felicitación";
-        tituloResultado.textContent = completada ? "¡Actividad completada!" : "¡Excelente trabajo!";
-        textoResultado.textContent = completada ? "Completaste las 3 de 3 etapas." :
-            "Completaste la etapa " + (pasoActual + 1) + " de 3.";
+
+        const perfilFelicitacion = ConectaDemo.perfilActivo();
+
+        const nombre = perfilFelicitacion && perfilFelicitacion.nombre
+            ? String(perfilFelicitacion.nombre).trim()
+            : "";
+
+        const nombreCorto = nombre
+            ? nombre.split(/\s+/)[0]
+            : "";
+
+        const mensajes = [
+            "¡Muy bien" + (nombreCorto ? ", " + nombreCorto : "") +
+            "! ¡Superaste el primer desafío!",
+
+            "¡Excelente" + (nombreCorto ? ", " + nombreCorto : "") +
+            "! ¡Ya completaste dos etapas!",
+
+            "¡Felicitaciones" + (nombreCorto ? ", " + nombreCorto : "") +
+            "! ¡Completaste toda la actividad!"
+        ];
+
+        const mensaje = completada
+            ? mensajes[2]
+            : mensajes[Math.min(pasoActual, 1)];
+
+        tituloResultado.textContent = completada
+            ? "¡Actividad completada!"
+            : "¡Excelente trabajo!";
+
+        textoResultado.textContent = mensaje + " " + (
+            completada
+                ? "Completaste las 3 de 3 etapas."
+                : "Completaste la etapa " + (pasoActual + 1) + " de 3."
+        );
+        if (modalidadAudio) {
+            leerTexto(mensaje);
+        }
+
+        panelDescanso.hidden = true;
+        botonDescanso.hidden = false;
         botonContinuar.hidden = completada;
         botonRepetir.hidden = !completada;
         botonVolverFinal.hidden = !completada;
@@ -1362,6 +1570,21 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    botonDescanso.addEventListener("click", function () {
+        detenerLectura();
+        detenerSonidosSerie();
+        panelResultado.hidden = true;
+        panelEjercicio.hidden = true;
+        panelDescanso.hidden = false;
+        tituloDescanso.focus();
+    });
+
+    botonReanudar.addEventListener("click", function () {
+        panelDescanso.hidden = true;
+        panelResultado.hidden = false;
+        tituloResultado.focus();
+    });
+
     botonContinuar.addEventListener("click", function () {
         if (!etapasInteractivas()) return;
         if (pasoActual < etapasInteractivas().length - 1) {
@@ -1410,6 +1633,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const intento = ConectaDemo.registrarInicioIntento(
             actividadActual.id, actividadActual.nombre, nivelRegistro
         );
+        localStorage.setItem("conectamente_audio_intento_" + intento.id, String(modalidadAudio));
         mostrarEjecucion(actividadActual, intento);
         return;
 
@@ -1434,6 +1658,7 @@ document.addEventListener("DOMContentLoaded", function () {
         detenerLectura();
         detenerSonidosSerie();
         ConectaDemo.pausarIntento();
+        panelDescanso.hidden = true;
         pasoActual = 0;
         ConectaDemo.limpiarActividadSeleccionada();
         actividadActual = null;
@@ -1464,6 +1689,27 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("hashchange", function () {
         // Puente desde la ficha familiar: abrir la actividad exacta, no la primera del catálogo.
         function abrirActividadDesdeAcompanamiento() {
+            const solicitud = sessionStorage.getItem("conecta_abrir_asignacion");
+            if (solicitud) {
+                sessionStorage.removeItem("conecta_abrir_asignacion");
+                let asignacion;
+                try { asignacion = JSON.parse(solicitud); } catch (_) { return; }
+                const perfil = ConectaDemo.perfilActivo();
+                const cuenta = ConectaDemo.cuentaActual();
+                const vigente = ConectaDemo.obtenerAsignaciones().some(a =>
+                    String(a.id) === String(asignacion.id) &&
+                    String(a.perfilId) === String(perfil?.id) &&
+                    String(a.cuentaId) === String(cuenta?.id) &&
+                    Number(a.actividadId) === Number(asignacion.actividadId) &&
+                    Number(a.nivel) === Number(asignacion.nivel));
+                if (!vigente) return;
+                const actividad = catalogo.find(a => a.id === Number(asignacion.actividadId));
+                if (!actividad) return;
+                asignacionEnApertura = asignacion;
+                mostrarDetalle(actividad);
+                if (!botonSeleccionar.hidden) botonSeleccionar.click();
+                return;
+            }
             const id = Number(sessionStorage.getItem("conecta_abrir_actividad"));
             if (!id) return;
             const actividad = actividadesMostradas.find(a => a.id === id);

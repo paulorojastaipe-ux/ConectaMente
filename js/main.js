@@ -2,6 +2,10 @@
 /* CONECTAMENTE: NAVEGACIÓN DE PANTALLAS */
 
 document.addEventListener("DOMContentLoaded", function () {
+    const docenteAulas = document.getElementById("docente-aulas");
+    const docenteDetalle = document.getElementById("docente-detalle-aula");
+    const docenteAsignar = document.getElementById("docente-asignar");
+    const docenteExito = document.getElementById("docente-asignacion-exito");
     const encabezado = document.querySelector(".encabezado");
     const piePagina = document.querySelector(".pie-pagina");
 
@@ -55,9 +59,23 @@ document.addEventListener("DOMContentLoaded", function () {
         if (activo) { activo.classList.add("menu-activo"); activo.setAttribute("aria-current", "page"); }
     }
 
+    function pantallaFamiliarPendiente(destino) {
+        return ["#perfiles", "#crear-perfil", "#configuracion-inicial", "#actividades", "#progreso", "#historial", "#aspectos-logros", "#acompanamiento", "#vincular-aula", "#acompanamiento-actividad"].includes(destino);
+    }
+
     function mostrarPantalla() {
         const destino = window.location.hash;
         const cuenta = ConectaDemo.cuentaActual();
+
+        const pantallaDocente = destino === "#docente-aulas" || destino === "#docente-detalle-aula" || destino === "#docente-asignar" || destino === "#docente-asignacion-exito";
+        if (pantallaDocente && (!cuenta || cuenta.rol !== "docente")) {
+            window.location.hash = "#inicio-sesion";
+            return;
+        }
+        if (cuenta && cuenta.rol === "docente" && pantallaFamiliarPendiente(destino)) {
+            window.location.hash = "#docente-aulas";
+            return;
+        }
 
         const pantallaFamiliar =
             destino === "#perfiles" ||
@@ -81,8 +99,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // Encabezado y pie públicos
-        encabezado.hidden = pantallaFamiliar;
-        piePagina.hidden = pantallaFamiliar;
+        encabezado.hidden = pantallaFamiliar || pantallaDocente;
+        piePagina.hidden = pantallaFamiliar || pantallaDocente;
+        docenteAulas.hidden = destino !== "#docente-aulas";
+        docenteDetalle.hidden = destino !== "#docente-detalle-aula";
+        docenteAsignar.hidden = destino !== "#docente-asignar";
+        docenteExito.hidden = destino !== "#docente-asignacion-exito";
 
         // Ocultar las pantallas principales
         bienvenida.hidden = true;
@@ -103,7 +125,9 @@ document.addEventListener("DOMContentLoaded", function () {
         perfilesContenido.hidden = true;
         actividades.hidden = true;
 
-        if (destino === "#registro") {
+        if (pantallaDocente) {
+            document.dispatchEvent(new Event(destino === "#docente-aulas" ? "conectamente:docente-aulas" : destino === "#docente-detalle-aula" ? "conectamente:docente-detalle" : "conectamente:docente-asignar"));
+        } else if (destino === "#registro") {
             registro.hidden = false;
 
         } else if (destino === "#inicio-sesion") {

@@ -19,6 +19,7 @@
     <!-- Hojas de estilos -->
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/docente.css">
 </head>
 
 <body>
@@ -999,6 +1000,148 @@
 
     </main>
 
+
+    <!-- HU-43: módulo docente, independiente de las vistas familiares -->
+    <section id="docente-aulas" class="docente-pantalla" hidden>
+        <aside class="docente-menu" aria-label="Menú docente">
+            <div class="docente-marca"><img src="../assets/icons/logo.svg" alt=""> ConectaMente</div>
+            <nav aria-label="Navegación docente">
+                <a href="#docente-aulas" aria-current="page">▣ Aula docente</a>
+            </nav>
+            <button type="button" id="docente-cerrar-sesion" class="docente-salir">Cerrar sesión</button>
+        </aside>
+        <div class="docente-contenido">
+            <div class="docente-superior"><span id="docente-bienvenida"></span><span class="docente-cuenta">Cuenta
+                    docente</span></div>
+            <h2>Mi aula</h2>
+            <div class="docente-columnas">
+                <form id="docente-form-aula" class="docente-tarjeta">
+                    <h3>Crear aula</h3>
+                    <label for="docente-nombre-aula">Nombre del aula</label>
+                    <input id="docente-nombre-aula" type="text" maxlength="80" placeholder="Escribe el nombre del aula"
+                        required>
+                    <label for="docente-grado-aula">Grado</label>
+                    <select id="docente-grado-aula" required>
+                        <option value="">Selecciona el grado</option>
+                        <option>Inicial</option>
+                        <option>1.º A</option>
+                        <option>2.º A</option>
+                        <option>3.º A</option>
+                        <option>4.º A</option>
+                        <option>5.º A</option>
+                        <option>6.º A</option>
+                    </select>
+                    <button class="docente-amarillo" type="submit">Crear aula</button>
+                    <p id="docente-error-aula" class="docente-error" role="alert" hidden></p>
+                </form>
+                <div class="docente-resultado" id="docente-resultado" hidden>
+                    <p class="docente-exito" role="status">✓ ¡Tu aula está lista!</p>
+                    <div class="docente-tarjeta">
+                        <h3>Código de vinculación</h3><strong id="docente-codigo-aula"></strong>
+                    </div>
+                    <button id="docente-copiar-codigo" type="button" class="docente-copiar">Copiar código</button>
+                    <p>Compártelo con las familias</p>
+                    <p id="docente-copiado" role="status" hidden>Código copiado.</p>
+                </div>
+            </div>
+            <div class="docente-listado">
+                <h3>Mis aulas creadas</h3>
+                <div id="docente-lista-aulas"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HU-44: estudiantes vinculados, vista docente independiente -->
+    <section id="docente-detalle-aula" class="docente-pantalla" hidden>
+        <aside class="docente-menu" aria-label="Menú docente">
+            <div class="docente-marca"><img src="../assets/icons/logo.svg" alt=""> ConectaMente</div>
+            <nav aria-label="Navegación docente"><a href="#docente-aulas">▣ Aula docente</a></nav>
+            <button type="button" id="docente-detalle-salir" class="docente-salir">Cerrar sesión</button>
+        </aside>
+        <div class="docente-contenido">
+            <div class="docente-superior"><a href="#docente-aulas" class="docente-enlace">← Volver a Mis aulas</a><span
+                    class="docente-cuenta">Cuenta docente</span></div>
+            <h2 id="docente-detalle-titulo">Mi aula</h2>
+            <p class="docente-detalle-subtitulo">Solo estudiantes vinculados con autorización de su familia</p>
+            <div class="docente-detalle-columnas">
+                <section aria-labelledby="docente-estudiantes-titulo">
+                    <h3 id="docente-estudiantes-titulo">Estudiantes vinculados</h3>
+                    <div id="docente-estudiantes-lista" class="docente-estudiantes-lista"></div>
+                </section>
+                <section aria-labelledby="docente-seguimiento-titulo">
+                    <h3 id="docente-seguimiento-titulo">Seguimiento</h3>
+                    <div id="docente-seguimiento-lista" class="docente-estudiantes-lista"></div>
+                </section>
+            </div>
+            <div class="docente-detalle-acciones">
+                <button type="button" class="docente-amarillo" id="docente-asignar-uno">Asignar actividad</button>
+            </div>
+            <section id="docente-progreso-detalle" class="docente-tarjeta docente-progreso-detalle" hidden
+                aria-live="polite">
+                <h3 id="docente-progreso-nombre">Progreso del estudiante</h3>
+                <div id="docente-progreso-resumen"></div>
+                <button type="button" id="docente-progreso-cerrar" class="docente-copiar">Cerrar progreso</button>
+            </section>
+        </div>
+    </section>
+
+    <!-- HU-45: asignación docente; pantalla independiente -->
+    <section id="docente-asignar" class="docente-pantalla" hidden>
+        <aside class="docente-menu" aria-label="Menú docente">
+            <div class="docente-marca"><img src="../assets/icons/logo.svg" alt=""> ConectaMente</div>
+            <nav aria-label="Navegación docente"><a href="#docente-aulas">▣ Aula docente</a></nav>
+            <button type="button" id="docente-asignar-salir" class="docente-salir">Cerrar sesión</button>
+        </aside>
+        <div class="docente-contenido">
+            <div class="docente-superior"><a href="#docente-detalle-aula" class="docente-enlace">← Volver</a><span
+                    class="docente-cuenta">Cuenta docente</span></div>
+            <h2>Asignar actividad</h2>
+            <div class="docente-asignar-columnas">
+                <form id="docente-form-individual" class="docente-tarjeta">
+                    <h3>A un estudiante</h3>
+                    <label for="docente-individual-estudiante">Estudiante</label>
+                    <select id="docente-individual-estudiante" required></select>
+                    <label for="docente-individual-actividad">Actividad</label>
+                    <select id="docente-individual-actividad" required></select>
+                    <label for="docente-individual-nivel">Nivel</label>
+                    <select id="docente-individual-nivel" required></select>
+                    <div id="docente-resumen-individual" class="docente-resumen"></div>
+                    <button class="docente-amarillo" type="submit">Asignar actividad</button>
+                </form>
+                <form id="docente-form-multiple" class="docente-tarjeta">
+                    <h3>A varios estudiantes</h3>
+                    <div id="docente-filas-multiple" class="docente-estudiantes-lista"></div>
+                    <div class="docente-resumen"><strong>Revisar asignaciones</strong>
+                        <div id="docente-resumen-multiple"></div>
+                    </div>
+                    <button class="docente-amarillo" type="submit">Confirmación de asignaciones</button>
+                    <button class="docente-copiar" type="button" id="docente-cancelar-multiple">Cancelar</button>
+                </form>
+            </div>
+            <p id="docente-asignacion-error" class="docente-error" role="alert" hidden></p>
+        </div>
+    </section>
+    <section id="docente-asignacion-exito" class="docente-pantalla" hidden>
+        <aside class="docente-menu" aria-label="Menú docente">
+            <div class="docente-marca"><img src="../assets/icons/logo.svg" alt=""> ConectaMente</div>
+            <nav><a href="#docente-aulas">▣ Aula docente</a></nav><button type="button" id="docente-exito-salir"
+                class="docente-salir">Cerrar sesión</button>
+        </aside>
+        <div class="docente-contenido docente-exito-contenido">
+            <a href="#docente-detalle-aula" class="docente-enlace">← Volver</a>
+            <img class="docente-exito-imagen" src="../assets/images/asignacion-exito.png"
+                alt="Ilustración de asignación registrada correctamente" width="160" height="144">
+            <h2>¡Asignación registrada!</h2>
+            <div class="docente-tarjeta docente-exito-mensaje">
+                <p>Las actividades se asignaron correctamente a los estudiantes seleccionados.</p>
+                <p class="docente-exito-estado">◷ Estado inicial: <strong>Pendiente</strong></p>
+                <p>Puedes consultar y revisar las actividades desde el seguimiento del aula.</p>
+            </div>
+            <a href="#docente-detalle-aula" class="docente-amarillo docente-enlace-boton">Ver seguimiento</a>
+            <a href="#docente-detalle-aula" class="docente-copiar docente-enlace-boton">Volver a Mi aula</a>
+        </div>
+    </section>
+
     <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
         <div class="contenedor">
@@ -1011,6 +1154,7 @@
     <script src="../js/vinculacion-storage.js" defer></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/auth.js" defer></script>
+    <script src="../js/docente.js" defer></script>
     <script src="../js/perfil.js" defer></script>
     <script src="../js/configuracion.js" defer></script>
     <script src="../js/actividades.js" defer></script>
