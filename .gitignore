@@ -1,8 +1,31 @@
+# Configuración local de editores
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
 .DS_Store
 Thumbs.db
-.vscode/
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*~
+
+# Dependencias (si se incorporan posteriormente)
 node_modules/
+
+# Archivos de entorno y credenciales
 .env
 .env.*
 !.env.example
-*.log
+
+# Archivos generados
+dist/
+build/
+
+# Caché
+.cache/
