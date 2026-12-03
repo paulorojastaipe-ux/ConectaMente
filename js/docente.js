@@ -113,12 +113,28 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("docente-bienvenida").textContent = "Docente: " + cuenta.nombre;
         lista.replaceChildren();
         const aulas = ConectaDemo.aulasDocenteActual();
+
         if (!aulas.length) {
-            const texto = document.createElement("p");
-            texto.textContent = "Todavía no has creado aulas.";
-            lista.appendChild(texto);
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "docente-aula-vacia";
+
+            const imagen = document.createElement("img");
+            imagen.src = "../assets/images/aula-vacia.png";
+            imagen.alt = "";
+            imagen.className = "docente-aula-vacia-imagen";
+
+            const titulo = document.createElement("h4");
+            titulo.textContent = "Aún no tienes un aula creada";
+
+            const descripcion = document.createElement("p");
+            descripcion.textContent =
+                "Crea tu primera aula para comenzar a organizar las actividades de tus estudiantes.";
+
+            tarjeta.append(imagen, titulo, descripcion);
+            lista.appendChild(tarjeta);
             return;
         }
+
         aulas.forEach(aula => {
             const fila = document.createElement("div");
             fila.className = "docente-aula-fila";

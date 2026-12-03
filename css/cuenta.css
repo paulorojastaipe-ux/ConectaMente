@@ -1,0 +1,191 @@
+/* Cuenta familiar: estilos aislados del resto del proyecto. */
+#perfiles .perfiles-distribucion {
+    position: relative;
+}
+
+#perfiles .cuenta-acceso {
+    position: absolute;
+    z-index: 30;
+    top: 18px;
+    right: 26px;
+}
+
+#perfiles .cuenta-menu-boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #fff;
+    border: 1px solid #dce5f3;
+    border-radius: 9px;
+    color: #1f2a44;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#perfiles .cuenta-menu-boton:hover {
+    border-color: #2457c6;
+}
+
+#perfiles .cuenta-menu-boton:focus-visible,
+#perfiles .cuenta-menu-opcion:focus-visible {
+    outline: 3px solid #2457c6;
+    outline-offset: 2px;
+}
+
+#perfiles .cuenta-menu-flotante {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 240px;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #dce5f3;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(31, 42, 68, .15);
+    box-sizing: border-box;
+}
+
+#perfiles .cuenta-menu-flotante[hidden] {
+    display: none !important;
+}
+
+#perfiles .cuenta-menu-identidad {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    border-bottom: 1px solid #dce5f3;
+    overflow-wrap: anywhere;
+}
+
+#perfiles .cuenta-menu-identidad strong {
+    font-size: 13px;
+}
+
+#perfiles .cuenta-menu-identidad small {
+    color: #4a5568;
+    font-size: 11px;
+}
+
+#perfiles .cuenta-menu-opcion {
+    display: block;
+    width: 100%;
+    padding: 11px 10px;
+    box-sizing: border-box;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    text-align: left;
+    text-decoration: none;
+    color: #1f2a44;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#perfiles .cuenta-menu-opcion:hover {
+    background: #eaf0fd;
+}
+
+#perfiles .cuenta-menu-cerrar {
+    color: #b42318;
+}
+
+#perfiles .cuenta-contenido {
+    width: 100%;
+    max-width: 740px;
+    box-sizing: border-box;
+    padding-top: 75px;
+}
+
+#perfiles .cuenta-contenido[hidden] {
+    display: none !important;
+}
+
+.cuenta-contenido .cuenta-volver {
+    display: inline-block;
+    color: #2457c6;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cuenta-tarjeta {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #dce5f3;
+    border-radius: 14px;
+    padding: 24px;
+    max-width: 550px;
+}
+
+.cuenta-avatar {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #eaf0fd;
+    color: #2457c6;
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.cuenta-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px 0;
+    border-bottom: 1px solid #dce5f3;
+    overflow-wrap: anywhere;
+}
+
+.cuenta-campo:last-child {
+    border-bottom: 0;
+}
+
+.cuenta-campo span {
+    color: #4a5568;
+    font-size: 12px;
+}
+
+.cuenta-campo strong {
+    color: #1f2a44;
+    font-size: 15px;
+}
+
+.cuenta-salir {
+    display: block;
+    margin-top: 20px;
+    max-width: 550px;
+    width: 100%;
+}
+
+@media(max-width:750px) {
+    #perfiles .cuenta-acceso {
+        top: 13px;
+        right: 14px;
+    }
+
+    #perfiles .cuenta-menu-boton {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    #perfiles .cuenta-contenido {
+        padding-top: 65px;
+    }
+
+    .cuenta-tarjeta {
+        padding: 18px;
+    }
+
+    .cuenta-salir {
+        max-width: none;
+    }
+}

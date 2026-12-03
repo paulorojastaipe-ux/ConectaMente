@@ -254,6 +254,52 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // HU-34: resumen compacto en Historial, sin modificar la vista Progreso.
     let resumenVisible = false;
+    const movilHistorial = window.matchMedia("(max-width: 900px)");
+    let vistaMovilHistorial = "lista";
+
+    function mostrarVistaMovilHistorial(vista) {
+        vistaMovilHistorial = vista;
+        const seccion = document.getElementById("historial");
+        if (!seccion) return;
+        seccion.dataset.vistaMovil = vista;
+        const regreso = document.getElementById("historial-regresar-movil");
+        if (regreso) regreso.hidden = !movilHistorial.matches || vista === "lista";
+        const botonResumen = document.getElementById("historial-resumen-boton");
+        if (botonResumen && movilHistorial.matches) {
+            botonResumen.hidden = vista !== "lista";
+        } else if (botonResumen) {
+            botonResumen.hidden = false;
+        }
+        if (movilHistorial.matches && window.location.hash === "#historial") {
+            seccion.scrollIntoView({ block: "start" });
+        }
+    }
+
+    function prepararRegresoMovil() {
+        const seccion = document.getElementById("historial");
+        if (!seccion || document.getElementById("historial-regresar-movil")) return;
+        const boton = crearElemento("button", "historial-regresar-movil", "← Volver");
+        boton.id = "historial-regresar-movil";
+        boton.type = "button";
+        boton.hidden = true;
+        boton.addEventListener("click", function () {
+            if (vistaMovilHistorial === "resumen") {
+                resumenVisible = false;
+                const panel = document.getElementById("historial-resumen-panel");
+                if (panel) panel.hidden = true;
+                const resumenBoton = document.getElementById("historial-resumen-boton");
+                if (resumenBoton) {
+                    resumenBoton.textContent = "Ver resumen";
+                    resumenBoton.setAttribute("aria-expanded", "false");
+                }
+            }
+            mostrarVistaMovilHistorial("lista");
+        });
+        seccion.insertBefore(boton, seccion.firstChild);
+    }
+    movilHistorial.addEventListener("change", function () {
+        mostrarVistaMovilHistorial("lista");
+    });
 
     function prepararResumenHistorial() {
         const seccion = document.getElementById("historial");
@@ -281,6 +327,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 boton.textContent = resumenVisible ? "Ocultar resumen" : "Ver resumen";
                 boton.setAttribute("aria-expanded", String(resumenVisible));
                 if (resumenVisible) actualizarResumenHistorial();
+                if (movilHistorial.matches) {
+                    mostrarVistaMovilHistorial(resumenVisible ? "resumen" : "lista");
+                }
             });
             contenedor.appendChild(boton);
         }
@@ -369,7 +418,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!perfil) return;
 
         prepararResumenHistorial();
+        prepararRegresoMovil();
         if (resumenVisible) actualizarResumenHistorial();
+        if (movilHistorial.matches) mostrarVistaMovilHistorial("lista");
 
         const encabezado = document.querySelector("#historial h2");
         if (encabezado) {
@@ -427,6 +478,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
                 boton.classList.add("historial-item-activo");
                 mostrarDetalle(intento);
+                if (movilHistorial.matches) mostrarVistaMovilHistorial("detalle");
             });
 
             lista.appendChild(boton);

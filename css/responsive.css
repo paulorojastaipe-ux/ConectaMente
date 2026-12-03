@@ -806,3 +806,111 @@
         min-height: 72px;
     }
 }
+
+/* HU-32/HU-33/HU-34: vistas independientes en móvil y tablet vertical. */
+@media (max-width: 900px) {
+    #historial>a.btn.btn-secundario {
+        display: inline-flex;
+        width: auto;
+        min-height: 36px;
+        padding: 6px 10px;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: #2457C6;
+        font-size: 13px;
+        justify-content: flex-start;
+    }
+
+    #historial>a.btn.btn-secundario::before {
+        content: "← ";
+        margin-right: 4px;
+    }
+
+    #historial .historial-resumen-encabezado {
+        gap: 8px;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    #historial .historial-resumen-encabezado h2 {
+        font-size: 21px;
+        min-width: 0;
+    }
+
+    #historial .historial-resumen-boton {
+        flex-shrink: 0;
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    #historial .historial-distribucion {
+        display: block;
+    }
+
+    #historial[data-vista-movil="lista"] #historial-detalle {
+        display: none;
+    }
+
+    #historial[data-vista-movil="detalle"] #historial-lista,
+    #historial[data-vista-movil="detalle"] .historial-resumen-encabezado,
+    #historial[data-vista-movil="detalle"] #historial-resumen-panel,
+    #historial[data-vista-movil="detalle"]>a.btn.btn-secundario {
+        display: none !important;
+    }
+
+    #historial[data-vista-movil="resumen"] .historial-distribucion,
+    #historial[data-vista-movil="resumen"] .historial-resumen-encabezado,
+    #historial[data-vista-movil="resumen"]>a.btn.btn-secundario {
+        display: none !important;
+    }
+
+    #historial .historial-regresar-movil {
+        display: inline-flex;
+        align-items: center;
+        background: transparent;
+        border: 0;
+        color: #2457C6;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 0;
+        cursor: pointer;
+    }
+
+    #historial .historial-regresar-movil[hidden],
+    #historial .historial-resumen-boton[hidden] {
+        display: none !important;
+    }
+
+    #historial .historial-regresar-movil:focus-visible {
+        outline: 3px solid #2457C6;
+        outline-offset: 3px;
+    }
+}
+
+/* HU-35: Botón Volver en teléfonos */
+@media (max-width: 600px) {
+
+    #aspectos-logros .aspectos-volver {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 5px;
+
+        width: auto;
+        max-width: max-content;
+        min-height: 44px;
+        padding: 8px 4px;
+
+        background: transparent;
+        border: none;
+        box-shadow: none;
+
+        color: #2457C6;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+}

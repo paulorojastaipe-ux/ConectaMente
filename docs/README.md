@@ -4,11 +4,11 @@
 
 ConectaMente es una plataforma educativa interactiva dirigida a niños con síndrome de Down, sus familias y docentes. Busca promover un aprendizaje inclusivo y personalizado mediante actividades didácticas, instrucciones visuales y auditivas, seguimiento del progreso y herramientas de acompañamiento familiar y docente.
 
-La plataforma permite que los niños desarrollen actividades adaptadas a distintos niveles de dificultad, que las familias acompañen su aprendizaje y que los docentes organicen aulas, asignen actividades y supervisen los avances de sus estudiantes.
+La plataforma permite desarrollar actividades adaptadas a distintos niveles de dificultad, acompañar el aprendizaje infantil y gestionar aulas, asignaciones y avances educativos.
 
 Proyecto final del curso **HCI for UX Design (1ASI0784)**, Universidad Peruana de Ciencias Aplicadas (UPC), ciclo 2026-20.
 
-- **Sitio publicado:** https://paulorojastaipe-ux.github.io/ConectaMente/ 
+- **Sitio publicado:** https://paulorojastaipe-ux.github.io/ConectaMente/
 - **Prototipo en Figma:** https://www.figma.com/design/sKIW6ecBts1OxsMt1wGDeS/ConectaMente-?node-id=302-1308&p=f&t=FNYTkV6w6XKKZPRF-0
 - **Repositorio:** https://github.com/paulorojastaipe-ux?tab=repositories
 
@@ -19,84 +19,80 @@ Proyecto final del curso **HCI for UX Design (1ASI0784)**, Universidad Peruana d
 | Delgado Fabián Mauricio Mateo | U202512098 | Ingeniería de Sistemas de Información |
 | Rodriguez Ramirez, Fabio Alexis | U202513586 | Ingeniería de Sistemas de Información |
 | Rojas Taipe, Paulo Alonso | U202512171 | Ingeniería de Sistemas de Información |
-| Zavala  Diaz, Diego Amilcar | U20251A089 | Ingeniería de Sistemas de Información |
+| Zavala Diaz, Diego Amilcar | U20251A089 | Ingeniería de Sistemas de Información |
 | Valdiviezo Yauri, Fabricio Josue | U20251D707 | Ingeniería de Software |
 | Revilla Segovia, Abigail Nicole | U20251B858 | Ingeniería de Software |
 
 ## Funcionalidades principales
 
-**Experiencia familiar:** permite registrar una cuenta de demostración, crear perfiles infantiles, configurar preferencias de aprendizaje, explorar actividades educativas, consultar el progreso y acceder al acompañamiento familiar.
+**Experiencia familiar:** permite registrar cuentas de demostración, crear perfiles infantiles, configurar preferencias de aprendizaje, consultar el progreso y acceder al acompañamiento familiar. Incluye un menú de cuenta para visualizar los datos del usuario y cerrar sesión.
 
-**Actividades educativas:** incluye *Encuentra el igual*, *Ordena los colores* y *Recuerda la serie*. Cada actividad presenta tres etapas, diferentes niveles de dificultad, instrucciones y retroalimentación. El sistema registra los intentos y permite consultar el historial de aprendizaje.
+**Actividades educativas:** incluye *Encuentra el igual*, *Ordena los colores* y *Recuerda la serie*. Cada actividad presenta tres etapas, distintos niveles de dificultad, instrucciones y retroalimentación. Se registran los intentos y resultados para consultar el historial de aprendizaje.
 
-**Modalidad Sonora:** permite escuchar instrucciones y felicitaciones mediante la síntesis de voz del navegador. Puede activarse o desactivarse según las preferencias del usuario y mantiene su configuración al reanudar una actividad.
+**Modalidad Sonora:** permite escuchar instrucciones y felicitaciones mediante la síntesis de voz del navegador, con opciones para activar o desactivar esta función.
 
-**Acompañamiento familiar:** reúne recomendaciones para reforzar el aprendizaje y actividades asignadas por el docente. Permite identificar las actividades pendientes y completadas.
+**Acompañamiento familiar:** presenta recomendaciones de refuerzo y actividades asignadas por el docente. Muestra inicialmente las cinco asignaciones más recientes e incorpora las opciones **Ver más** y **Ver menos** para consultar las restantes.
 
-**Experiencia docente:** permite crear aulas, generar códigos de vinculación, visualizar estudiantes, consultar su progreso, asignar actividades individualmente o a varios estudiantes y realizar el seguimiento de las asignaciones.
+**Experiencia docente:** permite crear aulas, generar códigos de vinculación, visualizar estudiantes, consultar su progreso, asignar actividades individualmente o en grupo y supervisar las asignaciones.
 
-**Vinculación familiar-docente:** las familias pueden asociar un perfil infantil con un aula utilizando el código proporcionado por el docente. Esta interacción se simula mediante el almacenamiento local del navegador.
+**Vinculación familiar-docente:** permite asociar perfiles infantiles con aulas mediante códigos proporcionados por el docente, utilizando almacenamiento local.
+
+**Landing page y validación:** presenta las funcionalidades, el público objetivo y el equipo del proyecto. Incorpora una galería fotográfica con las categorías *Nuestra visita*, *Aprendiendo juntos* y *Vinculación educativa*, además de videos de la experiencia de validación realizada en el CEBE N.º 12 Beato Edmundo Rice, Chorrillos.
 
 ## Estructura del proyecto
 
 ```text
 assets/    Imágenes, íconos, fuentes y recursos multimedia
-css/       Estilos generales, responsive y del módulo docente
-js/        Navegación, autenticación, actividades y funcionalidades
+css/       Estilos generales, responsive y de los módulos
+js/        Navegación, autenticación y funcionalidades
 pages/     index.html (landing page y aplicación funcional)
-docs/      README.md (documentación del proyecto)
+docs/      README.md (documentación)
 ```
 
-El archivo `index.html` de la raíz funciona como punto de entrada para la publicación en GitHub Pages.
+El archivo `index.html` de la raíz funciona como punto de entrada para GitHub Pages.
 
-**Tecnologías:** HTML5, CSS3 y JavaScript, sin frameworks ni servidor backend. Los datos de demostración se almacenan en el navegador mediante `localStorage`.
+**Tecnologías:** HTML5, CSS3 y JavaScript, sin frameworks ni backend. Los datos de demostración se almacenan mediante `localStorage`.
 
 ## Cómo probar la plataforma
 
-ConectaMente cuenta con dos experiencias principales: **familiar** y **docente**.
-
 ### Experiencia familiar
 
-1. Abra ConectaMente y seleccione **Comenzar ahora** para registrar una cuenta familiar de demostración.
-2. Cree un perfil infantil y configure sus preferencias de aprendizaje.
-3. Ingrese al catálogo y seleccione una de las actividades disponibles.
-4. Elija un nivel de dificultad y complete las tres etapas de la actividad.
-5. Active la modalidad **Sonora** si desea escuchar las instrucciones y felicitaciones.
-6. Consulte el progreso y el historial de actividades.
-7. Ingrese a **Acompañamiento familiar** para revisar las recomendaciones y actividades asignadas por el docente.
+1. Ingrese a ConectaMente y seleccione **Comenzar ahora**.
+2. Registre una cuenta familiar y cree un perfil infantil.
+3. Seleccione una actividad, elija su dificultad y complete sus tres etapas.
+4. Active la modalidad **Sonora** si desea escuchar las instrucciones.
+5. Consulte el progreso y el historial de aprendizaje.
+6. Acceda a **Acompañamiento familiar** para revisar recomendaciones y asignaciones, utilizando **Ver más** cuando sea necesario.
+7. Utilice el menú **Cuenta** para consultar los datos del usuario o cerrar sesión.
 
 ### Experiencia docente
 
-1. Registre o inicie sesión con una cuenta de tipo docente.
-2. Ingrese al módulo **Aula docente** y cree un aula.
-3. Seleccione el grado y obtenga el código de vinculación generado.
-4. Desde una cuenta familiar, utilice ese código para vincular un perfil infantil al aula.
-5. Regrese a la cuenta docente y consulte los estudiantes vinculados.
-6. Seleccione un estudiante o varios para asignarles una actividad y su nivel de dificultad.
-7. Revise el seguimiento de las asignaciones y el progreso registrado.
+1. Registre o inicie sesión con una cuenta docente.
+2. Cree un aula y obtenga su código de vinculación.
+3. Desde una cuenta familiar, vincule un perfil infantil utilizando ese código.
+4. Regrese al módulo docente para consultar los estudiantes vinculados.
+5. Asigne actividades y niveles de dificultad.
+6. Revise las asignaciones y el progreso registrado.
 
-**Para probar la vinculación entre familias y docentes**, utilice el mismo navegador y el mismo origen web, ya que los datos de la demostración se almacenan localmente.
+**Nota:** para probar la vinculación familiar-docente, utilice el mismo navegador y origen web, debido al almacenamiento local de los datos.
 
 ## Navegadores y accesibilidad
 
-- La interfaz cuenta con un diseño responsive para computadoras, tabletas y dispositivos móviles.
-- Se recomienda utilizar versiones actualizadas de Google Chrome o Microsoft Edge.
-- La modalidad Sonora utiliza las voces en español disponibles en el navegador y el sistema operativo.
-- La disponibilidad de determinadas voces, como Microsoft Sabina, depende del dispositivo.
-- Las actividades incorporan instrucciones visuales, retroalimentación y controles de interacción.
-- La interfaz utiliza una guía de estilos consistente, con tipografía Lexend y colores orientados a facilitar la identificación de elementos.
+- Diseño responsive para computadoras, tabletas y dispositivos móviles.
+- Compatibilidad recomendada con versiones actualizadas de Google Chrome y Microsoft Edge.
+- Instrucciones visuales, retroalimentación y controles de accesibilidad.
+- Modalidad Sonora mediante las voces en español disponibles en el navegador.
+- Interfaz basada en la tipografía Lexend y una guía de estilos consistente.
 
 ## Cómo verlo en local
 
-1. Descargue o clone el repositorio de ConectaMente.
-2. Abra la carpeta del proyecto en Visual Studio Code.
-3. Instale la extensión **Live Server**, si aún no la tiene.
-4. Ejecute el archivo `index.html` desde Live Server.
-5. Utilice la plataforma desde el navegador.
+1. Descargue o clone el repositorio.
+2. Abra el proyecto en Visual Studio Code.
+3. Instale la extensión **Live Server**.
+4. Ejecute `index.html` o `pages/index.html` mediante Live Server.
+5. Acceda a la plataforma desde el navegador.
 
-También puede abrir directamente `pages/index.html` mediante Live Server.
-
-Para publicar el proyecto en GitHub Pages, configure la rama `main` y la carpeta `/ (root)` como origen de publicación.
+Para GitHub Pages, utilice la rama `main` y la carpeta `/ (root)` como origen de publicación.
 
 ## Consideraciones de la demostración
 
@@ -106,15 +102,19 @@ Las cuentas, perfiles, aulas, asignaciones y resultados se almacenan mediante `l
 
 Se deben utilizar únicamente nombres, cuentas y contraseñas ficticios. No se recomienda ingresar información personal real de menores de edad.
 
+Las funcionalidades implementadas permiten demostrar los flujos principales de interacción entre niños, familias y docentes, pero no constituyen un sistema de producción.
+
 ## Diseño y recursos visuales
 
-El diseño de ConectaMente se desarrolló a partir de wireframes y mockups elaborados en Figma, utilizando una guía de estilos basada en la tipografía Lexend, el azul principal rgb(36, 87, 198) y el amarillo #FFC933.
+El diseño de ConectaMente se desarrolló a partir de wireframes y mockups elaborados en Figma, utilizando una guía de estilos basada en la tipografía Lexend, el azul principal azul `#2457C6` y el amarillo `#FFC933`.
 
-Las imágenes e ilustraciones de la plataforma fueron generadas mediante inteligencia artificial con Google Gemini, aprovechando el acceso a Gemini Pro para estudiantes ofrecido por la Universidad Peruana de Ciencias Aplicadas (UPC). Estos recursos fueron creados y seleccionados para mantener una identidad visual coherente con el propósito educativo e inclusivo de ConectaMente.
+Las ilustraciones y determinados recursos gráficos de la plataforma fueron generados mediante inteligencia artificial con **Google Gemini** aprovechando el acceso a Gemini Pro para estudiantes ofrecido por la Universidad Peruana de Ciencias Aplicadas (UPC). Estos recursos fueron creados y seleccionados para mantener una identidad visual coherente con el propósito educativo e inclusivo de ConectaMente.
 
-Los recursos gráficos se encuentran organizados en la carpeta assets/, incluyendo imágenes, ilustraciones, íconos y elementos decorativos.
+Adicionalmente, la plataforma incorpora fotografías y videos reales correspondientes a la visita de validación realizada al **CEBE N.º 12 Beato Edmundo Rice, Chorrillos**. Estos materiales documentan la interacción con el prototipo, las actividades de aprendizaje compartido y el acercamiento del equipo a la comunidad educativa.
 
-Créditos: Imágenes e ilustraciones generadas con asistencia de inteligencia artificial mediante Google Gemini, como parte del desarrollo académico de ConectaMente.
+Los recursos se encuentran organizados en la carpeta assets/, incluyendo imágenes, ilustraciones, íconos, fotografías, videos y elementos decorativos.
+
+Créditos: ilustraciones generadas con asistencia de inteligencia artificial mediante Google Gemini. Fotografías y registros audiovisuales correspondientes a las actividades de validación del proyecto académico ConectaMente.
 
 ---
 

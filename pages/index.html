@@ -21,6 +21,9 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/docente.css">
+    <link rel="stylesheet" href="../css/cuenta.css">
+    <link rel="stylesheet" href="../css/accesibilidad.css">
+    <link rel="stylesheet" href="../css/landing.css">
 </head>
 
 <body>
@@ -33,14 +36,21 @@
                 <span>ConectaMente</span>
             </a>
 
-            <nav aria-label="Navegación principal">
-                <a href="#inicio-sesion" class="btn btn-secundario">
-                    Iniciar sesión
-                </a>
-
-                <a href="#registro" class="btn btn-primario">
-                    Comenzar ahora
-                </a>
+            <button type="button" class="landing-menu-toggle" id="landing-menu-toggle"
+                aria-label="Abrir menú de navegación" aria-controls="landing-navegacion"
+                aria-expanded="false">☰</button>
+            <nav id="landing-navegacion" class="landing-navegacion" aria-label="Navegación de la página de inicio">
+                <div class="landing-secciones">
+                    <a href="#como-funciona" data-landing-ir="como-funciona">Cómo funciona</a>
+                    <a href="#para-quien" data-landing-ir="para-quien">Para quién</a>
+                    <a href="#landing-actividades" data-landing-ir="landing-actividades">Actividades</a>
+                    <a href="#nuestra-experiencia" data-landing-ir="nuestra-experiencia">Nuestra experiencia</a>
+                    <a href="#nuestro-equipo" data-landing-ir="nuestro-equipo">Equipo</a>
+                </div>
+                <div class="landing-acceso-nav">
+                    <a href="#inicio-sesion" class="landing-enlace-sesion">Iniciar sesión</a>
+                    <a href="#registro" class="btn btn-primario landing-cta">Comenzar ahora</a>
+                </div>
             </nav>
 
         </div>
@@ -80,7 +90,7 @@
                             Comenzar ahora
                         </a>
 
-                        <a href="#caracteristicas" class="btn btn-secundario">
+                        <a href="#caracteristicas" data-landing-ir="caracteristicas" class="btn btn-secundario">
                             Conocer más
                         </a>
 
@@ -147,6 +157,217 @@
             </div>
 
         </section>
+
+        <!-- LANDING PÚBLICA: información, evidencias y equipo (independiente de los módulos) -->
+        <section id="como-funciona" class="landing-extra landing-seccion landing-clara">
+            <div class="contenedor">
+                <p class="landing-eyebrow">UN RECORRIDO SENCILLO</p>
+                <h2>¿Cómo funciona ConectaMente?</h2>
+                <p class="landing-intro">Desde el primer ingreso hasta el seguimiento de los avances, cada paso busca
+                    ser claro para las familias y docentes.</p>
+                <div class="landing-pasos">
+                    <article><span class="landing-numero">01</span>
+                        <h3>Crea tu cuenta</h3>
+                        <p>Regístrate como familiar o docente para acceder a las herramientas de la plataforma.</p>
+                    </article>
+                    <article><span class="landing-numero">02</span>
+                        <h3>Personaliza el aprendizaje</h3>
+                        <p>Las familias crean el perfil del niño y eligen sus preferencias de aprendizaje.</p>
+                    </article>
+                    <article><span class="landing-numero">03</span>
+                        <h3>Explora y aprende</h3>
+                        <p>Practica con actividades visuales, instrucciones claras y distintos niveles.</p>
+                    </article>
+                    <article><span class="landing-numero">04</span>
+                        <h3>Acompaña sus avances</h3>
+                        <p>Consulta el progreso y encuentra orientaciones para continuar aprendiendo.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="para-quien" class="landing-extra landing-seccion">
+            <div class="contenedor">
+                <p class="landing-eyebrow">APRENDIZAJE COMPARTIDO</p>
+                <h2>Una plataforma, distintas formas de acompañar</h2>
+                <p class="landing-intro">ConectaMente reúne a quienes participan en el aprendizaje, respetando el ritmo
+                    y las necesidades de cada estudiante.</p>
+                <div class="landing-dos-columnas">
+                    <article class="landing-publico"><span aria-hidden="true" class="landing-publico-icono">⌂</span>
+                        <h3>Para las familias</h3>
+                        <p>Actividades para practicar desde casa, perfiles personalizados, seguimiento de avances y
+                            sugerencias de acompañamiento.</p>
+                        <ul>
+                            <li>Aprendizaje a su propio ritmo</li>
+                            <li>Indicaciones visuales y sonoras</li>
+                            <li>Progreso y logros en un solo lugar</li>
+                        </ul>
+                    </article>
+                    <article class="landing-publico"><span aria-hidden="true" class="landing-publico-icono">▤</span>
+                        <h3>Para los docentes</h3>
+                        <p>Herramientas para vincular estudiantes, organizar actividades y acompañar su progreso
+                            educativo.</p>
+                        <ul>
+                            <li>Organización de aulas</li>
+                            <li>Asignación de actividades</li>
+                            <li>Seguimiento del aprendizaje</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="landing-actividades" class="landing-extra landing-seccion landing-clara">
+            <div class="contenedor">
+                <p class="landing-eyebrow">APRENDER JUGANDO</p>
+                <h2>Conoce nuestras actividades</h2>
+                <p class="landing-intro">Ejercicios interactivos que combinan imágenes, colores y secuencias para
+                    favorecer la práctica de habilidades.</p>
+                <div class="landing-juegos">
+                    <article class="landing-juego">
+                        <div class="landing-juego-imagen"><img src="../assets/images/actividad-igual.png"
+                                alt="Vista previa del juego Encuentra la igualdad" loading="lazy"></div>
+                        <div class="landing-juego-texto"><span>Asociación visual</span>
+                            <h3>Encuentra la igualdad</h3>
+                            <p>Identifica imágenes iguales y ejercita la atención y el reconocimiento visual.</p>
+                        </div>
+                    </article>
+                    <article class="landing-juego">
+                        <div class="landing-juego-imagen"><img src="../assets/images/actividad-colores.png"
+                                alt="Vista previa del juego Ordena los colores" loading="lazy"></div>
+                        <div class="landing-juego-texto"><span>Colores y formas</span>
+                            <h3>Ordena los colores</h3>
+                            <p>Reconoce colores y formas mediante desafíos sencillos y progresivos.</p>
+                        </div>
+                    </article>
+                    <article class="landing-juego">
+                        <div class="landing-juego-imagen"><img src="../assets/images/actividad-serie-preview.png"
+                                alt="Vista previa del juego Recuerda la serie" loading="lazy"></div>
+                        <div class="landing-juego-texto"><span>Memoria visual</span>
+                            <h3>Recuerda la serie</h3>
+                            <p>Observa y reconstruye secuencias de imágenes, objetos y sonidos.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="nuestra-experiencia" class="landing-extra landing-seccion">
+            <div class="contenedor">
+                <p class="landing-eyebrow">VALIDACIÓN EN CONTEXTO REAL</p>
+                <h2>ConectaMente más allá de la pantalla</h2>
+                <p class="landing-intro">Visitamos el CEBE N.° 12 Beato Edmundo Rice, en Chorrillos, para compartir
+                    nuestra propuesta con niños, familias y docentes. Los niños exploraron las actividades acompañados
+                    de sus familiares y los docentes participaron en el acercamiento a la plataforma. La experiencia nos
+                    ayudó a reconocer oportunidades de mejora para futuras versiones.</p>
+                <div class="landing-evidencias">
+                    <button type="button" class="landing-evidencia" data-galeria="0"
+                        aria-label="Abrir galería: nuestra visita al colegio"><img
+                            src="../assets/images/cebe-colegio.jpg" alt="Entrada del CEBE N.° 12 Beato Edmundo Rice"
+                            loading="lazy"><span>Nuestra visita <small>Ver evidencia ↗</small></span></button>
+                    <button type="button" class="landing-evidencia" data-galeria="1"
+                        aria-label="Abrir galería: niños y familias"><img src="../assets/images/cebe-ninos-familias.jpg"
+                            alt="Niño explorando una actividad acompañado de familiares"
+                            loading="lazy"><span>Aprendiendo juntos <small>Ver evidencia ↗</small></span></button>
+                    <button type="button" class="landing-evidencia" data-galeria="2"
+                        aria-label="Abrir galería: acercamiento educativo"><img src="../assets/images/cebe-docentes.jpg"
+                            alt="Participación de adultos durante la demostración de la plataforma"
+                            loading="lazy"><span>Vinculación educativa <small>Ver evidencia ↗</small></span></button>
+                </div>
+                <div class="landing-video-bloque">
+                    <div>
+                        <p class="landing-eyebrow">MIRA NUESTRA EXPERIENCIA</p>
+                        <h3>Una jornada de aprendizaje compartido</h3>
+                        <p>Un registro audiovisual de la visita y la interacción con ConectaMente.</p>
+                    </div>
+                    <video controls playsinline preload="none" poster="../assets/images/cebe-docentes.jpg"
+                        aria-label="Video de validación de ConectaMente en el CEBE Chorrillos">
+                        <source src="../assets/videos/validacion-cebe.mp4" type="video/mp4">Tu navegador no admite este
+                        video.
+                    </video>
+                </div>
+                <div class="landing-videos-adicionales" aria-label="Más videos de la visita">
+                    <article class="landing-video-adicional">
+                        <h3>Más momentos de nuestra experiencia</h3>
+                        <video controls playsinline preload="metadata"
+                            aria-label="Segundo video de validación en el CEBE Chorrillos">
+                            <source src="../assets/videos/validacion-cebe2.mp4" type="video/mp4">Tu navegador no admite
+                            este video.
+                        </video>
+                    </article>
+                    <article class="landing-video-adicional">
+                        <h3>Compartiendo el aprendizaje</h3>
+                        <video controls playsinline preload="metadata"
+                            aria-label="Tercer video de validación en el CEBE Chorrillos">
+                            <source src="../assets/videos/validacion-cebe3.mp4" type="video/mp4">Tu navegador no admite
+                            este video.
+                        </video>
+                    </article>
+                </div>
+                <p class="landing-nota">ConectaMente es un prototipo académico en evolución. La visita forma parte de su
+                    proceso de validación y mejora continua.</p>
+            </div>
+        </section>
+        <section id="nuestro-equipo" class="landing-extra landing-seccion landing-clara">
+            <div class="contenedor landing-equipo-grid">
+                <div class="landing-equipo-foto"><img src="../assets/images/equipo-conectamente.jpg"
+                        alt="Cuatro integrantes de ConectaMente durante la visita de validación" loading="lazy">
+                    <p>Parte del equipo durante la jornada en el CEBE Chorrillos.</p>
+                </div>
+                <div>
+                    <p class="landing-eyebrow">LAS PERSONAS DETRÁS DEL PROYECTO</p>
+                    <h2>Conoce al equipo ConectaMente</h2>
+                    <p>Somos seis estudiantes de la Universidad Peruana de Ciencias Aplicadas (UPC) que desarrollamos
+                        esta propuesta como parte del curso HCI for UX Design.</p>
+                    <ul class="landing-integrantes">
+                        <li><strong>Fabio Rodriguez Ramirez</strong><span>Líder del Proyecto</span></li>
+                        <li><strong>Mauricio Delgado Fabián</strong><span>Analista de Requerimientos</span></li>
+                        <li><strong>Paulo Rojas Taipe</strong><span>Diseñador UX/UI</span></li>
+                        <li><strong>Diego Zavala Diaz</strong><span>User Researcher</span></li>
+                        <li><strong>Abigail Revilla Segovia</strong><span>Desarrolladora Front-end</span></li>
+                        <li><strong>Fabrizio Valdiviezo Yauri</strong><span>Analista de Calidad</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section id="landing-preguntas" class="landing-extra landing-seccion">
+            <div class="contenedor landing-faq">
+                <p class="landing-eyebrow">RESOLVEMOS TUS DUDAS</p>
+                <h2>Preguntas frecuentes</h2>
+                <details>
+                    <summary>¿Necesito instalar alguna aplicación?</summary>
+                    <p>No. ConectaMente funciona desde un navegador web compatible.</p>
+                </details>
+                <details>
+                    <summary>¿Las actividades tienen distintos niveles?</summary>
+                    <p>Sí, las actividades permiten practicar con diferentes niveles y preferencias de aprendizaje.</p>
+                </details>
+                <details>
+                    <summary>¿Cómo se relacionan las familias y los docentes?</summary>
+                    <p>La plataforma cuenta con opciones de vinculación y herramientas de seguimiento educativo.</p>
+                </details>
+                <details>
+                    <summary>¿Dónde se guardan los datos de este prototipo?</summary>
+                    <p>En esta demostración académica, la información se almacena localmente en el navegador. No existe
+                        un servidor de cuentas.</p>
+                </details>
+            </div>
+        </section>
+        <section class="landing-extra landing-cierre">
+            <div class="contenedor">
+                <h2>Aprendemos juntos, avanzamos a nuestro ritmo</h2>
+                <p>Descubre una forma de aprender y acompañar cada pequeño logro.</p><a href="#registro"
+                    class="btn btn-primario">Comenzar ahora</a>
+            </div>
+        </section>
+        <!-- Galería de evidencias: diálogo accesible y ampliable -->
+        <dialog id="landing-galeria" class="landing-galeria" aria-label="Galería de evidencias del CEBE Chorrillos">
+            <div class="landing-galeria-barra"><strong id="landing-galeria-titulo">Nuestra experiencia</strong><button
+                    type="button" id="landing-galeria-cerrar" aria-label="Cerrar galería">✕</button></div>
+            <div class="landing-galeria-visor"><button type="button" id="landing-galeria-anterior"
+                    aria-label="Evidencia anterior">‹</button><img id="landing-galeria-imagen"
+                    src="../assets/images/cebe-colegio.jpg" alt=""><button type="button" id="landing-galeria-siguiente"
+                    aria-label="Evidencia siguiente">›</button></div>
+            <p id="landing-galeria-descripcion"></p>
+            <p id="landing-galeria-contador" class="landing-galeria-contador"></p>
+        </dialog>
 
         <!-- HU-01: REGISTRO DE CUENTA -->
 
@@ -377,6 +598,46 @@
 
                 </aside>
 
+                <!-- Preferencias de accesibilidad: menú flotante familiar -->
+                <div class="accesibilidad-acceso" id="accesibilidad-acceso">
+                    <button type="button" id="accesibilidad-boton" class="accesibilidad-boton" aria-expanded="false"
+                        aria-controls="accesibilidad-panel" aria-haspopup="true">
+                        <span aria-hidden="true">♿</span><span class="accesibilidad-boton-texto">Accesibilidad</span>
+                    </button>
+                    <div id="accesibilidad-panel" class="accesibilidad-panel" hidden>
+                        <h2>Accesibilidad</h2>
+                        <fieldset class="accesibilidad-tamanos">
+                            <legend>Tamaño del texto</legend>
+                            <label><input type="radio" name="accesibilidad-texto" value="normal" checked> Normal</label>
+                            <label><input type="radio" name="accesibilidad-texto" value="grande"> Grande</label>
+                            <label><input type="radio" name="accesibilidad-texto" value="muy-grande"> Muy grande</label>
+                        </fieldset>
+                        <label class="accesibilidad-contraste">
+                            <span>Alto contraste</span>
+                            <input type="checkbox" id="accesibilidad-alto-contraste">
+                        </label>
+                        <button type="button" class="accesibilidad-restablecer"
+                            id="accesibilidad-restablecer">Restablecer ajustes</button>
+                    </div>
+                </div>
+
+                <!-- Cuenta: acceso flotante independiente del menú familiar -->
+                <div class="cuenta-acceso" id="cuenta-acceso">
+                    <button type="button" id="cuenta-menu-boton" class="cuenta-menu-boton" aria-expanded="false"
+                        aria-controls="cuenta-menu-flotante" aria-haspopup="true">
+                        <span>Cuenta</span><span aria-hidden="true">⌄</span>
+                    </button>
+                    <div id="cuenta-menu-flotante" class="cuenta-menu-flotante" hidden>
+                        <div class="cuenta-menu-identidad">
+                            <strong id="cuenta-menu-nombre"></strong>
+                            <small>Cuenta familiar</small>
+                        </div>
+                        <a href="#cuenta" class="cuenta-menu-opcion">Ver mi cuenta</a>
+                        <button type="button" id="cuenta-menu-salir"
+                            class="cuenta-menu-opcion cuenta-menu-cerrar">Cerrar sesión</button>
+                    </div>
+                </div>
+
                 <!-- CONTENIDO PRINCIPAL -->
                 <div class="perfiles-contenido">
 
@@ -407,6 +668,22 @@
 
                     </a>
                 </div>
+
+                <!-- Cuenta familiar: vista independiente -->
+                <section id="cuenta" class="perfiles-contenido cuenta-contenido" hidden aria-labelledby="cuenta-titulo">
+                    <a href="#perfiles" class="cuenta-volver">← Volver</a>
+                    <h2 id="cuenta-titulo">Mi cuenta</h2>
+                    <p>Consulta los datos de tu cuenta familiar.</p>
+                    <div class="cuenta-tarjeta">
+                        <div class="cuenta-avatar" aria-hidden="true">●</div>
+                        <div class="cuenta-campo"><span>Nombre completo</span><strong id="cuenta-nombre"></strong></div>
+                        <div class="cuenta-campo"><span>Correo electrónico</span><strong id="cuenta-correo"></strong>
+                        </div>
+                        <div class="cuenta-campo"><span>Tipo de cuenta</span><strong>Familiar</strong></div>
+                    </div>
+                    <button type="button" id="cuenta-cerrar-sesion" class="btn btn-secundario cuenta-salir">Cerrar
+                        sesión</button>
+                </section>
 
                 <!-- HU-07 Y HU-09: ACTIVIDADES ADECUADAS -->
                 <section id="actividades" class="perfiles-contenido actividades-contenido" hidden
@@ -694,7 +971,9 @@
 
                 <!-- HU-35: ASPECTOS POR REFORZAR Y LOGROS -->
                 <section id="aspectos-logros" class="perfiles-contenido progreso-contenido" hidden>
-                    <a href="#progreso" class="btn btn-secundario">Volver</a>
+                    <a href="#progreso" class="btn btn-secundario aspectos-volver">
+                        <span aria-hidden="true">←</span> Volver
+                    </a>
                     <h2 id="aspectos-titulo">Aspectos y logros</h2>
                     <div class="aspectos-distribucion">
                         <section class="aspectos-panel" aria-labelledby="reforzar-titulo">
@@ -1144,16 +1423,51 @@
     </section>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="pie-pagina">
-        <div class="contenedor">
-            <p>ConectaMente - Plataforma educativa</p>
+    <footer class="pie-pagina landing-pie">
+        <div class="contenedor landing-pie-grid">
+            <div>
+                <div class="landing-pie-marca"><img src="../assets/icons/logo.svg" alt="" width="40" height="40">
+                    <h2>ConectaMente</h2>
+                </div>
+                <p>Aprendemos juntos, avanzamos a nuestro ritmo.</p>
+                <p>Prototipo académico · HCI for UX Design · UPC</p>
+            </div>
+            <div>
+                <h3>Explora</h3><a href="#como-funciona" data-landing-ir="como-funciona">Cómo funciona</a><a
+                    href="#para-quien" data-landing-ir="para-quien">Para quién</a><a href="#landing-actividades"
+                    data-landing-ir="landing-actividades">Actividades</a>
+            </div>
+            <div>
+                <h3>Conócenos</h3><a href="#nuestra-experiencia" data-landing-ir="nuestra-experiencia">Nuestra
+                    experiencia</a><a href="#nuestro-equipo" data-landing-ir="nuestro-equipo">Nuestro equipo</a><a
+                    href="#landing-preguntas" data-landing-ir="landing-preguntas">Preguntas frecuentes</a>
+            </div>
         </div>
+        <div class="contenedor landing-pie-legal">Prototipo educativo de demostración. Los datos se guardan localmente
+            en el navegador.</div>
     </footer>
 
+    <!-- Accesibilidad flotante exclusiva de la landing pública -->
+    <div id="landing-accesibilidad" class="landing-accesibilidad">
+        <button type="button" id="landing-accesibilidad-boton" aria-label="Abrir opciones de accesibilidad"
+            aria-controls="landing-accesibilidad-panel" aria-expanded="false" title="Accesibilidad">♿</button>
+        <div id="landing-accesibilidad-panel" hidden>
+            <h2>Accesibilidad</h2>
+            <fieldset>
+                <legend>Tamaño del texto</legend><label><input type="radio" name="landing-texto" value="normal" checked>
+                    Normal</label><label><input type="radio" name="landing-texto" value="grande">
+                    Grande</label><label><input type="radio" name="landing-texto" value="muy-grande"> Muy grande</label>
+            </fieldset>
+            <label class="landing-contraste-label">Alto contraste <input type="checkbox" id="landing-contraste"></label>
+            <button type="button" id="landing-restablecer">Restablecer ajustes</button>
+        </div>
+    </div>
     <!-- JavaScript -->
     <script src="../js/demo-storage.js" defer></script>
     <script src="../js/vinculacion-storage.js" defer></script>
     <script src="../js/main.js" defer></script>
+    <script src="../js/cuenta.js" defer></script>
+    <script src="../js/accesibilidad.js" defer></script>
     <script src="../js/auth.js" defer></script>
     <script src="../js/docente.js" defer></script>
     <script src="../js/perfil.js" defer></script>
@@ -1162,6 +1476,7 @@
     <script src="../js/progreso.js" defer></script>
     <script src="../js/aspectos-logros.js" defer></script>
     <script src="../js/acompanamiento.js" defer></script>
+    <script src="../js/landing.js" defer></script>
 </body>
 
 </html>

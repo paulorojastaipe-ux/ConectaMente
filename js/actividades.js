@@ -355,6 +355,7 @@ document.addEventListener("DOMContentLoaded", function () {
             : "Actividad de 3 etapas · dificultad única";
         pasoActual = Math.min(2, Number(intento.etapasCompletadas) || 0);
         mostrarPaso();
+        botonSalir.hidden = false;
         ejecucion.hidden = false;
         tituloEjecucion.focus();
     }
@@ -1481,6 +1482,7 @@ document.addEventListener("DOMContentLoaded", function () {
         botonContinuar.hidden = completada;
         botonRepetir.hidden = !completada;
         botonVolverFinal.hidden = !completada;
+        botonSalir.hidden = completada;
         tituloResultado.focus();
     }
 
@@ -1649,6 +1651,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         mostrarPaso();
 
+        botonSalir.hidden = false;
         ejecucion.hidden = false;
         tituloEjecucion.focus();
     });

@@ -73,6 +73,8 @@ document.addEventListener("DOMContentLoaded", function () {
             a.cuentaId === cuentaFamiliar?.id && a.perfilId === perfil.id &&
             ConectaDemo.vinculosPerfilActivo().some(v => v.aulaId === a.aulaId && v.docenteId === a.docenteId));
         if (asignaciones.length) {
+            const limiteVisible = 5;
+            const filasHogar = [];
             asignaciones.slice().reverse().forEach(a => {
                 const fila = elemento(
                     ({ 1: "Encuentra el igual", 2: "Ordena los colores", 3: "Recuerda la serie" })[a.actividadId],
@@ -96,7 +98,33 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
                 fila.append(boton);
                 hogar.append(fila);
+                filasHogar.push(fila);
             });
+            if (filasHogar.length > limiteVisible) {
+                let expandido = false;
+                const botonVerMas = document.createElement("button");
+                botonVerMas.type = "button";
+                botonVerMas.className = "btn acompanamiento-boton";
+                botonVerMas.style.justifySelf = "center";
+                botonVerMas.style.marginTop = "8px";
+                botonVerMas.setAttribute("aria-expanded", "false");
+                function actualizarVisibilidad() {
+                    filasHogar.forEach((fila, indice) => {
+                        fila.hidden = !expandido && indice >= limiteVisible;
+                        fila.style.display = fila.hidden ? "none" : "";
+                    });
+                    botonVerMas.textContent = expandido
+                        ? "Ver menos"
+                        : "Ver más (" + (filasHogar.length - limiteVisible) + ")";
+                    botonVerMas.setAttribute("aria-expanded", String(expandido));
+                }
+                botonVerMas.addEventListener("click", function () {
+                    expandido = !expandido;
+                    actualizarVisibilidad();
+                });
+                hogar.append(botonVerMas);
+                actualizarVisibilidad();
+            }
         } else {
             hogar.append(elemento("Todavía no hay actividades asignadas", "Las asignaciones del docente aparecerán aquí.", false));
         }

@@ -1,0 +1,200 @@
+/* Preferencias accesibles: únicamente el módulo familiar. */
+#perfiles .accesibilidad-acceso {
+    position: absolute;
+    z-index: 31;
+    top: 18px;
+    right: 117px;
+}
+
+#perfiles .accesibilidad-boton {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 13px;
+    background: #fff;
+    border: 1px solid #dce5f3;
+    border-radius: 9px;
+    color: #1f2a44;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#perfiles .accesibilidad-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    padding: 18px;
+    box-sizing: border-box;
+    border: 1px solid #dce5f3;
+    border-radius: 12px;
+    background: #fff;
+    color: #1f2a44;
+    box-shadow: 0 12px 28px rgba(31, 42, 68, .15);
+}
+
+#perfiles .accesibilidad-panel[hidden] {
+    display: none !important;
+}
+
+#perfiles .accesibilidad-panel h2 {
+    margin: 0 0 16px;
+    font-size: 17px;
+}
+
+#perfiles .accesibilidad-tamanos {
+    border: 0;
+    padding: 0;
+    margin: 0 0 18px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+#perfiles .accesibilidad-tamanos legend {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+#perfiles .accesibilidad-tamanos label {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#perfiles .accesibilidad-contraste {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+#perfiles .accesibilidad-panel input {
+    accent-color: #2457c6;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+#perfiles .accesibilidad-restablecer {
+    width: 100%;
+    border: 1px solid #2457c6;
+    color: #2457c6;
+    border-radius: 8px;
+    background: white;
+    padding: 11px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#perfiles .accesibilidad-boton:focus-visible,
+#perfiles .accesibilidad-panel :focus-visible {
+    outline: 3px solid #2457c6;
+    outline-offset: 2px;
+}
+
+/* Escalado exclusivo del contenido de lectura: no modifica navegación,
+   botones, formularios, paneles flotantes ni las dimensiones de tarjetas. */
+#perfiles[data-texto-accesible="grande"] {
+    --escala-lectura: 1.12;
+}
+
+#perfiles[data-texto-accesible="muy-grande"] {
+    --escala-lectura: 1.25;
+}
+
+#perfiles[data-texto-accesible="normal"] {
+    --escala-lectura: 1;
+}
+
+#perfiles[data-texto-accesible="grande"] .perfiles-contenido :is(p, h1, h2, h3, h4),
+#perfiles[data-texto-accesible="muy-grande"] .perfiles-contenido :is(p, h1, h2, h3, h4) {
+    font-size: calc(var(--lectura-base, 1rem) * var(--escala-lectura)) !important;
+    overflow-wrap: anywhere;
+}
+
+/* Las medidas base se conservan por categoría de texto. */
+#perfiles .perfiles-contenido p {
+    --lectura-base: 1rem;
+}
+
+#perfiles .perfiles-contenido h1 {
+    --lectura-base: 1.8rem;
+}
+
+#perfiles .perfiles-contenido h2 {
+    --lectura-base: 1.45rem;
+}
+
+#perfiles .perfiles-contenido h3 {
+    --lectura-base: 1.2rem;
+}
+
+#perfiles .perfiles-contenido h4 {
+    --lectura-base: 1.05rem;
+}
+
+/* No escalar textos dentro de controles o actividades interactivas. */
+#perfiles[data-texto-accesible] .perfiles-contenido :is(button, a, label, input, select, textarea) :is(p, h1, h2, h3, h4) {
+    font-size: inherit !important;
+}
+
+/* Refuerzo de contraste sin invertir ilustraciones, fotos ni iconos. */
+#perfiles[data-alto-contraste="true"] {
+    background: #fff !important;
+    color: #101010 !important;
+}
+
+#perfiles[data-alto-contraste="true"] :is(.perfiles-menu, .perfiles-contenido, .cuenta-tarjeta) {
+    background-color: #fff !important;
+    color: #101010 !important;
+}
+
+#perfiles[data-alto-contraste="true"] :is(p, span, small, label, h1, h2, h3, strong):not(.accesibilidad-panel *):not(.accesibilidad-boton *) {
+    color: #101010;
+}
+
+#perfiles[data-alto-contraste="true"] a:not(.btn):not(.accesibilidad-panel *) {
+    color: #003b9e;
+    text-decoration-thickness: 2px;
+}
+
+#perfiles[data-alto-contraste="true"] :is(button, .btn):not(.accesibilidad-boton):not(.accesibilidad-panel *) {
+    border: 2px solid #102b64;
+}
+
+@media (max-width:750px) {
+    #perfiles .accesibilidad-acceso {
+        top: 13px;
+        right: 105px;
+    }
+
+    #perfiles .accesibilidad-boton {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+        font-size: 18px;
+    }
+
+    #perfiles .accesibilidad-boton .accesibilidad-boton-texto {
+        display: none;
+    }
+
+    #perfiles .accesibilidad-panel {
+        right: -105px;
+        width: min(300px, calc(100vw - 32px));
+        max-width: calc(100vw - 32px);
+    }
+}

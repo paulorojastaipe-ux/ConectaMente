@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const fichaAcompanamiento = document.getElementById("acompanamiento-actividad");
     const menuAcompanamiento = document.querySelector("#perfiles .menu-acompanamiento");
     const menuProgreso = document.querySelector("#perfiles .menu-progreso");
+    const cuentaVista = document.getElementById("cuenta");
     // HU-04 y HU-05
     const perfiles = document.getElementById("perfiles");
     const perfilesContenido = document.querySelector(
@@ -49,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function actualizarMenu(destino) {
         const esActividades = destino === "#actividades";
         const esProgreso = ["#progreso", "#historial", "#aspectos-logros"].includes(destino);
-        const esAcompanamiento = ["#acompanamiento", "#vincular-aula", "#acompanamiento-actividad"].includes(destino);
+        const esAcompanamiento = ["#acompanamiento", "#vincular-aula", "#acompanamiento-actividad", "#cuenta"].includes(destino);
         [menuPerfil, menuActividades, menuProgreso, menuAcompanamiento].forEach(menu => {
             if (!menu) return;
             menu.classList.remove("menu-activo");
@@ -60,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function pantallaFamiliarPendiente(destino) {
-        return ["#perfiles", "#crear-perfil", "#configuracion-inicial", "#actividades", "#progreso", "#historial", "#aspectos-logros", "#acompanamiento", "#vincular-aula", "#acompanamiento-actividad"].includes(destino);
+        return ["#perfiles", "#crear-perfil", "#configuracion-inicial", "#actividades", "#progreso", "#historial", "#aspectos-logros", "#acompanamiento", "#vincular-aula", "#acompanamiento-actividad", "#cuenta"].includes(destino);
     }
 
     function mostrarPantalla() {
@@ -82,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
             destino === "#crear-perfil" ||
             destino === "#configuracion-inicial" ||
             destino === "#actividades" ||
-            destino === "#progreso" || destino === "#historial" || destino === "#aspectos-logros" || destino === "#acompanamiento" || destino === "#vincular-aula" || destino === "#acompanamiento-actividad";
+            destino === "#progreso" || destino === "#historial" || destino === "#aspectos-logros" || destino === "#acompanamiento" || destino === "#vincular-aula" || destino === "#acompanamiento-actividad" || destino === "#cuenta";
 
         if (pantallaFamiliar &&
             (!cuenta || cuenta.rol !== "familiar")) {
@@ -120,6 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
         acompanamiento.hidden = true;
         vincularAula.hidden = true;
         fichaAcompanamiento.hidden = true;
+        cuentaVista.hidden = true;
 
         // Ocultar las vistas del módulo de perfiles
         perfilesContenido.hidden = true;
@@ -136,6 +138,11 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (destino === "#perfiles") {
             perfiles.hidden = false;
             perfilesContenido.hidden = false;
+            actualizarMenu(destino);
+
+        } else if (destino === "#cuenta") {
+            perfiles.hidden = false;
+            cuentaVista.hidden = false;
             actualizarMenu(destino);
 
         } else if (destino === "#crear-perfil") {
