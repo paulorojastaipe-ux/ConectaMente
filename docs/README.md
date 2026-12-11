@@ -1,4 +1,4 @@
-# ConectaMente
+# ConectaMente - 
 
 **Aprendemos juntos, avanzamos a nuestro ritmo.**
 
